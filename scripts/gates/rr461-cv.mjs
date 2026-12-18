@@ -9,6 +9,8 @@
 //   C4 a role hub without its own role content is indexable or in the sitemap
 //   C5 a PRODUCTION build has billing switched off (then AI would be open to every signed-in user, and the offer
 //      "3 free CVs (without AI)" would be false). Prints only yes/no, never a value.
+//   C6 (RR-462) a preview or local build could migrate the production database (only VERCEL_ENV=production may)
+//   C7 (RR-462) a free account could download PDFs without a per-account limit
 // Sabotage: node scripts/gates/rr461-cv-sabotage.mjs
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -73,6 +75,33 @@ if (process.env.VERCEL_ENV === "production") {
   ok(billing, "C5 production build has billing on (AI is paid-only)", "billing is off: AI would be open to every signed-in user");
 } else {
   console.log("  [SKIP] C5 production billing check (not a production build)");
+}
+
+// C6 (RR-462) only the production build may migrate: previews share the production database
+const pkg = JSON.parse(read("package.json"));
+const buildCmds = Object.entries(pkg.scripts).map(([k, v]) => k + ": " + v).join("\n");
+ok(!/migrate (deploy|dev|reset)|db push/.test(buildCmds), "C6 no package script migrates unconditionally", buildCmds.split("\n").filter((l) => /migrate|db push/.test(l)).join("; "));
+ok(/node scripts\/migrate-if-production\.mjs/.test(pkg.scripts.build ?? ""), "C6 the build migrates only through migrate-if-production");
+const mig = read("scripts/migrate-if-production.mjs");
+const migStatic = /if \(env !== "production"\) \{[\s\S]{0,200}process\.exit\(0\);/.test(mig) && /const env = process\.env\.VERCEL_ENV;/.test(mig);
+ok(migStatic, "C6 migrate-if-production exits before migrating unless VERCEL_ENV is production");
+if (migStatic) {
+  // Run only once the static check passed, with a dead local database URL: this run must never reach a real database.
+  const { spawnSync } = await import("node:child_process");
+  const r = spawnSync(process.execPath, ["scripts/migrate-if-production.mjs"], { encoding: "utf8", windowsHide: true, env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, VERCEL_ENV: "preview", DATABASE_URL: "postgresql://nobody@127.0.0.1:1/none", DIRECT_URL: "postgresql://nobody@127.0.0.1:1/none" } });
+  ok(r.status === 0 && /skipped/.test(r.stdout) && !/migrate deploy/.test(r.stdout), "C6 a preview build skips the migration (run, not read)");
+}
+
+// C7 (RR-462) free accounts have a per-account PDF download limit, checked before any render
+const lim = read("src/lib/pdf-rate-limit.ts");
+ok(/export const FREE_PDF_LIMIT_PER_HOUR = \d+;/.test(lim) && /buckets\.get\(user\.id\)/.test(lim), "C7 the PDF limit is counted per account");
+ok(/if \(isOwner\(user\.email\) \|\| isProActive\(user\)\) return false;/.test(lim), "C7 only free accounts are limited");
+ok(/recent\.length >= FREE_PDF_LIMIT_PER_HOUR\) \{\s*buckets\.set\(user\.id, recent\);\s*return true;/.test(lim), "C7 the limit refuses at the cap");
+for (const f of ["src/app/api/pdf/[id]/route.ts", "src/app/api/cover-letters/[id]/pdf/route.ts"]) {
+  const t = read(f);
+  const g = t.indexOf("if (isPdfRateLimited(user)) {");
+  const r = t.search(/await render\w*Pdf\(/);
+  ok(g > 0 && r > g && /status: 429/.test(t), "C7 " + f + " refuses over-limit free accounts with 429 before rendering");
 }
 
 console.log(fails.length ? `\nRR-461 CV GATE FAIL (${fails.length})` : "\nRR-461 CV GATE PASS");

@@ -16,6 +16,13 @@ const FAULTS = [
   { rule: "C3 layout refreshes hint", file: "src/app/(app)/layout.tsx", from: "        <SignedInHintWriter />\n", to: "" },
   { rule: "C4 sitemap roles", file: "src/lib/cv-sitemap-urls.ts", from: "JOB_ROLES.filter((x) => hasRoleCvContent(x.slug))", to: "JOB_ROLES" },
   { rule: "C4 noindex", file: "src/app/templates/role/[roleSlug]/page.tsx", from: "{ robots: { index: false, follow: true } }", to: "{}" },
+  { rule: "C6 build migrates unconditionally", file: "package.json", from: "prisma generate && node scripts/migrate-if-production.mjs && next build", to: "prisma generate && prisma migrate deploy && next build" },
+  { rule: "C6 postinstall migrates", file: "package.json", from: '"postinstall": "prisma generate"', to: '"postinstall": "prisma generate && prisma migrate deploy"' },
+  { rule: "C6 preview migrates", file: "scripts/migrate-if-production.mjs", from: 'if (env !== "production") {', to: 'if (env === "development") {' },
+  { rule: "C7 limit per IP not account", file: "src/lib/pdf-rate-limit.ts", from: "(buckets.get(user.id) ?? [])", to: "(buckets.get(\"all\") ?? [])" },
+  { rule: "C7 limits nobody", file: "src/lib/pdf-rate-limit.ts", from: "if (isOwner(user.email) || isProActive(user)) return false;", to: "if (isOwner(user.email) || isProActive(user) || true) return false;" },
+  { rule: "C7 CV route unguarded", file: "src/app/api/pdf/[id]/route.ts", from: "if (isPdfRateLimited(user)) {", to: "if (false && isPdfRateLimited(user)) {" },
+  { rule: "C7 cover letter route unguarded", file: "src/app/api/cover-letters/[id]/pdf/route.ts", from: "if (isPdfRateLimited(user)) {", to: "if (false && isPdfRateLimited(user)) {" },
   { rule: "C5 production billing", file: null, env: { VERCEL_ENV: "production", NEXT_PUBLIC_BILLING_ENABLED: "false" } },
 ];
 
