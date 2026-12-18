@@ -248,8 +248,8 @@ export function AccountClient({
               {compDaysRemaining !== null
                 ? `Expires in ${compDaysRemaining} day${compDaysRemaining === 1 ? "" : "s"}.`
                 : "Expired."}{" "}
-              Comp grants include unlimited AI, all premium templates, and the
-              full 10-CV slot count — no payment required.
+              Comp grants include unlimited AI and unlimited CVs, the same as the
+              $12/month plan — no payment required.
             </p>
           </div>
         )}

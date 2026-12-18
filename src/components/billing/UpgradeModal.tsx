@@ -30,7 +30,6 @@ const COPY: Record<Props["reason"], { title: string; default: string }> = {
 const PERKS = [
   "Unlimited AI (rewrite, tailor, summary, cover letters, chat)",
   "Unlimited CVs",
-  "All premium templates",
   "AI Translator + Interview Prep",
 ];
 

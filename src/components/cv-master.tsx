@@ -35,9 +35,8 @@ export function CvMasterHook({
         {heading}
       </h1>
       <p className="text-base sm:text-lg text-plum-soft leading-relaxed max-w-3xl">
-        Right now, a robot (an ATS) is deleting your CV before a human {context}{" "}
-        ever reads it — not because you&apos;re not good enough, but because your CV
-        doesn&apos;t speak its language. AlmiCV fixes that.
+        Many employers sort CVs with applicant-tracking software (an ATS) before a person {context}{" "}
+        reads them. A clear layout and the words from the posting give your CV the best start.
       </p>
       <div className="mt-6">
         <Link
@@ -57,12 +56,11 @@ export function CvMasterPriceTrap() {
   return (
     <section className="mb-10 rounded-xl border border-peach bg-white p-6 sm:p-8" aria-labelledby="price-trap-title">
       <h2 id="price-trap-title" className="text-xl sm:text-2xl font-semibold tracking-tight text-plum mb-3">
-        The price trap of traditional builders
+        No download paywall
       </h2>
       <p className="text-base text-plum-soft leading-relaxed max-w-3xl">
-        Resume.io charges around $30 every 4 weeks — roughly $389 a year. Zety bills
-        you weekly and traps your finished document behind an unannounced download
-        paywall.
+        Some CV builders let you write for free and then charge to download what you made.
+        AlmiCV tells you the price before you start.
       </p>
       <p className="mt-3 text-base text-plum leading-relaxed max-w-3xl font-medium">
         AlmiCV gives you 3 CVs free (without AI), then charges $12 flat per month for AI and unlimited CVs. No download walls. No tricks. We want you to
@@ -96,8 +94,8 @@ export function CvMasterInvisibleGate() {
 // ── 4. Features ──────────────────────────────────────────────────────────────
 const FEATURES: ReadonlyArray<{ title: string; body: string }> = [
   {
-    title: "A real ATS score — not a vanity number",
-    body: "Clear, data-backed checks on your document structure, so it reaches human hands instead of vanishing in a database.",
+    title: "An ATS check that shows what to fix",
+    body: "Checks on your document's structure (keywords, action verbs, format and length), so the software can read it. It checks your CV; it cannot predict an employer's decision.",
   },
   {
     title: "AI that sounds like you — only sharper",
@@ -117,7 +115,7 @@ export function CvMasterFeatures() {
   return (
     <section className="mb-12" aria-labelledby="features-title">
       <h2 id="features-title" className="text-xl sm:text-2xl font-semibold tracking-tight text-plum mb-5">
-        Everything your CV needs to get past the ATS
+        What your CV needs for the ATS
       </h2>
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {FEATURES.map((f) => (

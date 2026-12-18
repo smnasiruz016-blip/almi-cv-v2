@@ -17,10 +17,8 @@ type Props = {
 const PRO_FEATURES = [
   "Unlimited CVs",
   "Unlimited AI (rewrite, tailor, summary, cover letters, chat)",
-  "All premium templates",
   "AI Translator (8 languages)",
   "Interview Prep generator",
-  "Priority support",
 ];
 
 function CtaButton({

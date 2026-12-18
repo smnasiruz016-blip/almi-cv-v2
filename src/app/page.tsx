@@ -23,9 +23,9 @@ export const revalidate = 86400;
 
 // SEO from AlmiCV_Page_Copy_v1.md. Layout sets a plain `title` (no template),
 // so this string fully replaces it — no double-brand suffix.
-const HOME_TITLE = "AI Resume Builder with Real ATS Score | AlmiCV";
+const HOME_TITLE = "AI Resume Builder with an ATS Check | AlmiCV";
 const HOME_DESC =
-  "AI resume builder with a real ATS score. 3 free CVs (without AI), then $12/month for AI and unlimited CVs. No download traps, no watermark. Build your CV now.";
+  "AI resume builder with an ATS check score. 3 free CVs (without AI), then $12/month for AI and unlimited CVs. No download traps, no watermark. Build your CV now.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -40,7 +40,7 @@ const CTA_LABEL = "Build 3 CVs free";
 
 // Honest trust statements (no invented numbers/reviews) — from the copy.
 const TRUST = [
-  "A real ATS score — not a vanity number",
+  "An ATS check that shows what to fix",
   "AI that keeps your voice — never robotic filler",
   "$12/mo flat — no download paywall",
   "Unlimited CVs — one tailored for every job",
@@ -49,8 +49,8 @@ const TRUST = [
 const BENEFITS = [
   {
     icon: ShieldCheck,
-    title: "Beat the ATS filter",
-    body: "A real ATS score on every CV, so you know it'll reach a human, not vanish into a reject pile.",
+    title: "Check your CV against the ATS basics",
+    body: "An ATS check score on every CV: keywords, action verbs, format and length, with what to fix first. It checks your document; no tool can promise an employer's decision.",
   },
   {
     icon: Mic,
@@ -60,7 +60,7 @@ const BENEFITS = [
   {
     icon: LayoutTemplate,
     title: "ATS-friendly resume templates",
-    body: "Premium, recruiter-tested templates that pass the ATS and impress the human. Edit live, see it change instantly.",
+    body: "Clean templates that applicant-tracking software can read, and that look good to the person who reads them next. Edit live, see it change instantly."
   },
   {
     icon: Zap,
@@ -73,7 +73,7 @@ const STEPS = [
   {
     n: 1,
     title: "Pick a resume template",
-    body: "Recruiter-tested and ATS-safe.",
+    body: "Clean layouts that ATS software can read."
   },
   {
     n: 2,
@@ -82,7 +82,7 @@ const STEPS = [
   },
   {
     n: 3,
-    title: "Check your real ATS score",
+    title: "Check your ATS score",
     body: "See what's holding you back, fix it, and export when it says you're ready.",
   },
 ];
@@ -90,15 +90,15 @@ const STEPS = [
 const FAQS = [
   {
     q: "Will AlmiCV get my resume past the ATS?",
-    a: "Yes — our ATS resume checker scores your CV the way applicant-tracking software does, and shows you what to fix, starting with the #1 keyword recruiters search: the exact job title.",
+    a: "No tool can promise that, because every employer sets up its software differently. AlmiCV's ATS check scores the structure of your CV (keywords, action verbs, format and length) and shows you what to fix, starting with the exact job title from the posting.",
   },
   {
     q: "Is AlmiCV free?",
     a: "Yes, for 3 CVs: every template and a PDF download with no watermark, no card needed. AI writing, scoring and tailoring, and unlimited CVs, are in the $12/month plan. Cancel any time. No download paywall, no weekly-billing trick.",
   },
   {
-    q: "How is AlmiCV cheaper than resume.io and Zety?",
-    a: "No tricks, no inflated pricing, no per-download charges. resume.io runs ~$389/year; AlmiCV is $12/month flat.",
+    q: "What does AlmiCV cost after the free CVs?",
+    a: "$12/month, flat, for AI and unlimited CVs. No per-download charges and no download paywall. Cancel any time.",
   },
   {
     q: "Will the AI make my resume sound generic?",
@@ -191,17 +191,17 @@ function HeroSection({ isLoggedIn }: { isLoggedIn: boolean }) {
         <div className="relative z-10 grid items-center gap-12 md:grid-cols-2">
           <div>
             <h1 className="text-sm font-semibold uppercase tracking-wide text-coral-deep">
-              AI Resume Builder with a Real ATS Score
+              AI Resume Builder with an ATS Check
             </h1>
             <p className="mt-3 max-w-xl text-balance text-5xl font-medium leading-[1.05] text-plum lg:text-6xl xl:text-7xl">
               The CV that gets you{" "}
               <span className="text-coral-deep">the interview.</span>
             </p>
             <p className="mt-6 max-w-md text-lg text-plum-soft">
-              Right now, a robot — an ATS — is deleting your resume before a
-              human ever reads it. Not because you&apos;re not good enough, but
-              because your CV doesn&apos;t speak its language. AlmiCV is the AI
-              resume builder that fixes this: a real ATS score, the exact
+              Many employers sort resumes with applicant-tracking software (an
+              ATS) before a person reads them, and a CV the software cannot read
+              well can be passed over. AlmiCV is the AI
+              resume builder that helps: an ATS check score, the exact
               keywords recruiters search for, and AI that sharpens your words
               without erasing your <em>voice</em>.
             </p>
@@ -209,9 +209,8 @@ function HeroSection({ isLoggedIn }: { isLoggedIn: boolean }) {
               <PrimaryCTA isLoggedIn={isLoggedIn} />
             </div>
             <p className="mt-5 text-sm text-plum-faint">
-              Pro is $12/month — a fraction of what resume.io (~$30 every 4
-              weeks, ~$389/year) and Zety charge. 3 free CVs without AI first; cancel
-              anytime. No download traps. No weekly-billing tricks.
+              3 free CVs without AI first, then $12/month for AI and unlimited CVs;
+              cancel anytime. No download traps. No weekly-billing tricks.
             </p>
           </div>
           <HeroPreview />
@@ -323,8 +322,8 @@ function TemplatesShowcaseSection({
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-4xl text-plum">ATS-friendly resume templates.</h2>
           <p className="mt-4 text-plum-soft">
-            Premium, recruiter-tested designs that read cleanly — for the ATS
-            software and the human.
+            Clean designs that read well — for the ATS software and the
+            human.
           </p>
         </div>
 
@@ -411,10 +410,8 @@ function PricingSection({
           </h2>
           <p className="mt-3 text-base leading-7 text-plum-soft">
             Your first 3 CVs are free: every template, a PDF download with no
-            watermark, no card. $12/month adds full AI and real ATS scoring, with
-            unlimited CVs. resume.io charges around $30
-            every 4 weeks — roughly $389 a year. Zety bills you weekly and locks
-            your download behind a paywall. We charge $12, flat, with no tricks —
+            watermark, no card. $12/month adds full AI and the ATS check, with
+            unlimited CVs. We charge $12, flat, with no download paywall and no tricks —
             because we&apos;d rather you stayed for being good than for being
             trapped.
           </p>
