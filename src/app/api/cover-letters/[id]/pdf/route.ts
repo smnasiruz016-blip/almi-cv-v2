@@ -6,6 +6,7 @@ import {
   renderCoverLetterPdf,
   sanitizeCoverLetterFilename,
 } from "@/lib/cv/cover-letter-pdf";
+import { isPdfRateLimited, PDF_RATE_LIMIT_MESSAGE } from "@/lib/pdf-rate-limit";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -17,6 +18,9 @@ export async function POST(
 ) {
   const { id } = await params;
   const user = await requireUser();
+  if (isPdfRateLimited(user)) {
+    return NextResponse.json({ error: PDF_RATE_LIMIT_MESSAGE }, { status: 429, headers: { "Retry-After": "3600" } });
+  }
 
   const coverLetter = await prisma.coverLetter.findFirst({
     where: { id, resume: { userId: user.id } },

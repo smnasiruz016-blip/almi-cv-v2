@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { renderResumePdf, sanitizeFilename } from "@/lib/pdf-render";
+import { isPdfRateLimited, PDF_RATE_LIMIT_MESSAGE } from "@/lib/pdf-rate-limit";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -15,6 +16,9 @@ export async function POST(
 ) {
   const { id } = await params;
   const user = await requireUser();
+  if (isPdfRateLimited(user)) {
+    return NextResponse.json({ error: PDF_RATE_LIMIT_MESSAGE }, { status: 429, headers: { "Retry-After": "3600" } });
+  }
 
   const resume = await prisma.resume.findFirst({
     where: { id, userId: user.id, NOT: TOMBSTONE }, // RR-391

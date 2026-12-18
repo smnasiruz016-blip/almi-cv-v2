@@ -1,3 +1,4 @@
+import { SIGNED_IN_HINT, SIGNED_IN_HINT_MAX_AGE } from "@/lib/signed-in-hint";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createHash, randomBytes } from "crypto";
@@ -40,6 +41,8 @@ export async function createSession(userId: string): Promise<void> {
     expires: expiresAt,
     path: "/",
   });
+  // RR-461: a non-secret hint for the static pages' header (see src/lib/signed-in-hint.ts).
+  cookieStore.set(SIGNED_IN_HINT, "1", { httpOnly: false, secure: process.env.NODE_ENV === "production", sameSite: "lax", maxAge: SIGNED_IN_HINT_MAX_AGE, path: "/" });
 }
 
 export async function destroySession(): Promise<void> {
@@ -50,6 +53,7 @@ export async function destroySession(): Promise<void> {
     await prisma.session.deleteMany({ where: { tokenHash } });
   }
   cookieStore.delete(SESSION_COOKIE_NAME);
+  cookieStore.delete(SIGNED_IN_HINT);
 }
 
 export async function getCurrentUser() {

@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { TemplateCta } from "@/components/signed-in-hint";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getRoleBySlug, JOB_ROLES } from "@/lib/roles";
 import { suggestTemplate, TEMPLATES } from "@/components/templates/template-registry";
 import { CVPreview } from "@/components/templates/CVPreview";
-import { getRoleCvContent } from "@/lib/role-cv-content";
+import { getRoleCvContent, hasRoleCvContent } from "@/lib/role-cv-content";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 import { Container } from "@/components/ui/container";
@@ -61,13 +62,15 @@ export async function generateMetadata({
   const role = getRoleBySlug(roleSlug);
   if (!role) return { title: "CV templates · AlmiCV" };
   const title = `${role.name} CV Template — ATS-Ready · AlmiCV`;
-  const description = `Start your ${role.name} CV in under a minute with an ATS-ready template. AI writing, live ATS score, any language. 3 free CVs (without AI), then $12/mo for AI.`;
+  const description = `Start your ${role.name} CV in under a minute with an ATS-ready template. AI writing and an ATS check on the $12 plan. 3 free CVs (without AI), then $12/mo for AI.`;
   return {
     title,
     description,
     openGraph: { title, description, type: "website" },
     twitter: { card: "summary_large_image", title, description },
     alternates: { canonical: `https://almicv.almiworld.com/templates/role/${role.slug}` },
+    // RR-461: a hub without its own role content is the shared template only, so it is not indexed (and not in the sitemap).
+    ...(hasRoleCvContent(role.slug) ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -93,8 +96,7 @@ export default async function RoleHubPage({
 
   const layout = suggestTemplate({ roleSlug });
   const isLoggedIn = false;
-  const ctaHref = `/signup?intent=template&template=${layout.slug}`;
-  const ctaLabel = "Sign up to use this template";
+  // RR-461: the CTA switches to "Use this template" for a signed-in visitor after mount (TemplateCta).
 
   // Localized FAQ — REAL sourced role data ahead of the shared master FAQ.
   const roleContent = getRoleCvContent(role.slug);
@@ -131,10 +133,9 @@ export default async function RoleHubPage({
               is the layout we recommend — {layout.description}
             </p>
             <p className="mt-4 text-base text-plum-soft">
-              Right now, a robot (an ATS) is deleting your CV before a human hiring for
-              a {role.name.toLowerCase()} role ever reads it — not because you&apos;re
-              not good enough, but because your CV doesn&apos;t speak its language.
-              AlmiCV fixes that.
+              Many employers sort {role.name.toLowerCase()} CVs with applicant-tracking
+              software (an ATS) before a person reads them. A clear layout and the words
+              from the posting give your CV the best start.
             </p>
           </header>
 
@@ -154,12 +155,10 @@ export default async function RoleHubPage({
                 <p className="mt-3 text-sm text-plum-soft">
                   {layout.description}
                 </p>
-                <Link
-                  href={ctaHref}
+                <TemplateCta
+                  template={layout.slug}
                   className="mt-5 inline-flex items-center gap-2 rounded-pill bg-coral px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-coral-deep"
-                >
-                  {ctaLabel}
-                </Link>
+                />
               </div>
 
               <div className="rounded-2xl border border-plum/10 bg-white p-6">
@@ -181,6 +180,35 @@ export default async function RoleHubPage({
           </div>
         </Container>
       </Section>
+
+      {roleContent && (
+        <Section className="bg-white py-14">
+          <Container>
+            <div className="max-w-3xl">
+              <h2 className="font-display text-3xl text-plum">What a {role.name} CV needs</h2>
+              <p className="mt-4 text-base leading-7 text-plum-soft">{roleContent.include}</p>
+              <p className="mt-3 text-base leading-7 text-plum-soft">{roleContent.length}</p>
+            </div>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {([
+                ["Hard skills to show", roleContent.hardSkills],
+                ["Soft skills to show", roleContent.softSkills],
+                ["Keywords from postings", roleContent.atsKeywords],
+              ] as const).map(([title, items]) => (
+                <div key={title} className="rounded-2xl border border-plum/10 bg-cream-soft p-5">
+                  <h3 className="text-sm font-semibold text-plum">{title}</h3>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {items.map((x) => (
+                      <li key={x} className="rounded-pill border border-plum/10 bg-white px-3 py-1 text-sm text-plum-soft">{x}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 max-w-3xl text-base leading-7 text-plum-soft">{roleContent.atsNote}</p>
+          </Container>
+        </Section>
+      )}
 
       {/* MASTER copy — price trap, gate, features, pricing, FAQ, Shamool */}
       <div className="bg-cream">

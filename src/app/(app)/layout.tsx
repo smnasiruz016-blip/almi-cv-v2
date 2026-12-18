@@ -13,6 +13,7 @@ import { isOwner } from "@/lib/owner";
 import { cvFontVariables } from "@/lib/cv-fonts";
 import { AlmiWorldBar } from "@/components/almiworld/AlmiWorldBar";
 import { Footer } from "@/components/footer";
+import { SignedInHintWriter } from "@/components/signed-in-hint";
 
 async function logoutAction() {
   "use server";
@@ -36,6 +37,7 @@ export default async function AppLayout({
       <header className="sticky top-0 z-50 border-b border-plum/10 bg-cream/80 backdrop-blur-md">
         {/* RR-398: the AlmiWorld family bar (logo + Home to almiworld.com, its menus) on top; AlmiCV's own nav below it. */}
         <AlmiWorldBar />
+        <SignedInHintWriter />
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <Link href="/dashboard" className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-coral">

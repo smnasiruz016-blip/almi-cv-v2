@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { JOB_ROLES } from "@/lib/roles";
+import { hasRoleCvContent } from "@/lib/role-cv-content";
 import { learnUrls } from "@/lib/cv/learn/articles";
 
 export const SITE_ORIGIN = "https://almicv.almiworld.com";
@@ -44,7 +45,8 @@ export function buildAllCvUrls(): MetadataRoute.Sitemap {
   }));
 
   // /templates/role/[slug] role hubs (all JOB_ROLES — 514).
-  for (const r of JOB_ROLES) out.push({ url: `${SITE_ORIGIN}/templates/role/${r.slug}`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
+  // RR-461: only hubs with their own role content (the others are noindex).
+  for (const r of JOB_ROLES.filter((x) => hasRoleCvContent(x.slug))) out.push({ url: `${SITE_ORIGIN}/templates/role/${r.slug}`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
   // COST FIX (Oct 2026): /jobs/[country], /cv-guide/[country] hubs, the
   // origin × destination guides and the role × country grid were removed
   // (owner ruling 17 Oct; they answer 410 Gone from src/proxy.ts), so no

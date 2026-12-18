@@ -304,7 +304,7 @@ function ScoreBadge({ reduce }: { reduce: ReduceMotion }) {
       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill bg-mint px-4 py-2 text-base font-semibold text-plum"
     >
       <CheckCircle2 className="h-4 w-4" />
-      Your real ATS score
+      Your ATS check score
     </motion.span>
   );
 }

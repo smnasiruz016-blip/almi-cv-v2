@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { AlmiWorldBar } from "@/components/almiworld/AlmiWorldBar";
+import { useSignedInHint } from "@/components/signed-in-hint";
 
 // RR-398: on top, the AlmiWorld family bar (logo + Home to almiworld.com, and the same menus as almiworld.com) from the one
 // generated kit (src/lib/almiworld-family.ts + src/components/almiworld/). Under it AlmiCV's own wordmark, Templates, Pricing,
@@ -14,7 +15,9 @@ import { AlmiWorldBar } from "@/components/almiworld/AlmiWorldBar";
 const MENU_LINK_CLASS =
   "flex min-h-[48px] items-center rounded-lg px-3 text-base font-medium text-plum transition-colors hover:bg-coral/10 hover:text-coral focus:outline-none focus:ring-2 focus:ring-coral/40";
 
-export function SiteHeader({ isLoggedIn }: { isLoggedIn: boolean }) {
+export function SiteHeader({ isLoggedIn: serverSignedIn }: { isLoggedIn: boolean }) {
+  // RR-461: static pages pass false; the signed-in hint switches them to the signed-in header after mount.
+  const isLoggedIn = useSignedInHint(serverSignedIn);
   const [isOpen, setIsOpen] = useState(false);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
