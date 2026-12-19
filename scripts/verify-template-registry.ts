@@ -46,7 +46,8 @@ import ts from "typescript";
 // cyber-nurse-futuristic, created at 609ce66 after that snapshot = 244.
 // 31 Aug: +1 noir-blanc-communication = 245, +1 noir-blanc-minimal = 246, +1 chef-marco-board = 247, +1 chef-marco-thematic = 248, +1 futuristic-tech-hud = 249, +1 ultra-cyber-executive = 250, +1 cloud-engineer-stack = 251, +6 Swiss family = 257.
 // ---------------------------------------------------------------------------
-const HIGH_WATER_MARK = 257;
+// 19 Dec (RR-478): +6 country formats = 263.
+const HIGH_WATER_MARK = 263;
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const TEMPLATES_DIR = join(HERE, "..", "src", "components", "templates");

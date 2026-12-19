@@ -78,14 +78,12 @@ export function CvMasterInvisibleGate() {
         The invisible gate
       </h2>
       <p className="text-base text-plum-soft leading-relaxed max-w-3xl">
-        Most large employers run your CV through ATS software before a human reads
-        it — and a CV that parses cleanly is the difference between your content
-        being seen and being skipped.
+        Many large employers put your CV through ATS software before a person reads
+        it, and a CV that the software reads cleanly keeps all of your content in view.
       </p>
       <p className="mt-3 text-base text-plum-soft leading-relaxed max-w-3xl">
-        AlmiCV ends the guessing. Our resume checker reviews your document the way
-        company software does, flagging problems instantly so you fix them live —
-        before you hit apply.
+        AlmiCV ends the guessing. Our check looks at the structure and the key words of your
+        CV and shows you what is missing, so you can fix it before you apply.
       </p>
     </section>
   );
@@ -103,11 +101,11 @@ const FEATURES: ReadonlyArray<{ title: string; body: string }> = [
   },
   {
     title: "Unlimited tailoring",
-    body: "The real trick to beating tracking systems is tailoring your CV to each posting. Our Pro tier opens unlimited CV variants for you, so you can match every role.",
+    body: "A CV written for one posting matches it better. Pro gives you unlimited CVs, so you can make one for every job.",
   },
   {
     title: "Built for the systems you'll actually face",
-    body: "Clean, ATS-safe layouts built to pass the checks most ATS software runs.",
+    body: "Clean layouts with real text and plain headings, which ATS software can read.",
   },
 ];
 

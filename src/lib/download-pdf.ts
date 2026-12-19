@@ -7,7 +7,7 @@ async function downloadFromEndpoint(
     credentials: "same-origin",
   });
   if (!res.ok) {
-    let message = `PDF generation failed (${res.status})`;
+    let message = `The download failed (${res.status})`;
     try {
       const body = (await res.json()) as { error?: string };
       if (body?.error) message = body.error;
@@ -34,6 +34,11 @@ async function downloadFromEndpoint(
 
 export async function downloadCvPdf(resumeId: string): Promise<void> {
   return downloadFromEndpoint(`/api/pdf/${resumeId}`, "cv.pdf");
+}
+
+/** RR-478: the same CV as an editable Word file. */
+export async function downloadCvDocx(resumeId: string): Promise<void> {
+  return downloadFromEndpoint(`/api/docx/${resumeId}`, "cv.docx");
 }
 
 export async function downloadCoverLetterPdf(

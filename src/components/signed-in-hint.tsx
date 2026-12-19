@@ -13,7 +13,33 @@ export function SignedInHintWriter() {
 // True after mount when the visitor is signed in, so a static page can switch its header and CTAs.
 export function useSignedInHint(serverSignedIn = false): boolean {
   const [hinted, setHinted] = useState(false);
-  useEffect(() => setHinted(readSignedInHint()), []);
+  useEffect(() => {
+    if (serverSignedIn) return;
+    if (readSignedInHint()) return setHinted(true);
+    document.documentElement.removeAttribute("data-signed-in"); // signed out since the page loaded: show "Log in" again
+    // RR-478: no hint does not prove "signed out". Ask the server once per tab.
+    try {
+      if (sessionStorage.getItem("almi_me") === "0") return;
+    } catch {
+      /* storage blocked: ask anyway */
+    }
+    let live = true;
+    fetch("/api/me", { credentials: "same-origin" })
+      .then((r) => (r.ok ? (r.json() as Promise<{ signedIn?: boolean }>) : null))
+      .then((d) => {
+        if (!d) return;
+        if (d.signedIn) {
+          writeSignedInHint();
+          if (live) setHinted(true);
+        } else {
+          try { sessionStorage.setItem("almi_me", "0"); } catch { /* same */ }
+        }
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [serverSignedIn]);
   return serverSignedIn || hinted;
 }
 

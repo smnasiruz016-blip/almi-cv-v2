@@ -5,6 +5,8 @@ import {
   IBM_Plex_Sans,
   Lora,
   Manrope,
+  Noto_Naskh_Arabic,
+  Noto_Sans_SC,
   Nunito_Sans,
   Playfair_Display,
   Plus_Jakarta_Sans,
@@ -81,7 +83,14 @@ const nunito = Nunito_Sans({
   display: "swap",
 });
 
+// RR-478: CVs in Arabic, Urdu and Chinese. The PDF is made on a server whose Chromium has no font for these scripts,
+// so without a web font the download shows empty boxes. Not preloaded: fetched only when such a CV is on the page.
+const naskh = Noto_Naskh_Arabic({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-cv-arabic", display: "swap", preload: false });
+const sansSC = Noto_Sans_SC({ weight: ["400", "700"], variable: "--font-cv-chinese", display: "swap", preload: false });
+
 export const cvFontVariables = [
+  naskh.variable,
+  sansSC.variable,
   playfair.variable,
   jakarta.variable,
   plex.variable,

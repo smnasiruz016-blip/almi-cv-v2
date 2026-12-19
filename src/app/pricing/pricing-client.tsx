@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Check, Loader2, Sparkles } from "lucide-react";
+import { TRANSLATOR_LANGUAGE_COUNT } from "@/lib/cv/cv-languages";
 
 type PlanKey = "FREE" | "PRO_MONTHLY" | "PRO_YEARLY";
 
@@ -17,7 +18,7 @@ type Props = {
 const PRO_FEATURES = [
   "Unlimited CVs",
   "Unlimited AI (rewrite, tailor, summary, cover letters, chat)",
-  "AI Translator (8 languages)",
+  `AI Translator (${TRANSLATOR_LANGUAGE_COUNT} languages)`,
   "Interview Prep generator",
 ];
 
@@ -66,10 +67,10 @@ export function PricingClient({
   // same-origin path on the server side; we send it raw.
   const returnTo = searchParams.get("return");
 
-  const [loadingPlan, setLoadingPlan] = useState<"PRO_MONTHLY" | null>(null);
+  const [loadingPlan, setLoadingPlan] = useState<"monthly" | "month-pass" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const handleCheckout = async () => {
+  const handleCheckout = async (plan: "monthly" | "month-pass") => {
     setError(null);
     if (!isLoggedIn) {
       const next = returnTo
@@ -85,12 +86,12 @@ export function PricingClient({
       router.push(returnTo ?? "/account");
       return;
     }
-    setLoadingPlan("PRO_MONTHLY");
+    setLoadingPlan(plan);
     try {
       const res = await fetch("/api/billing/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: "monthly", returnTo }),
+        body: JSON.stringify({ plan, returnTo }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         url?: string;
@@ -184,14 +185,28 @@ export function PricingClient({
                 Coming soon — launching in days
               </CtaButton>
             ) : (
-              <CtaButton
-                variant="secondary"
-                loading={loadingPlan === "PRO_MONTHLY"}
-                disabled={loadingPlan !== null}
-                onClick={() => void handleCheckout()}
-              >
-                Subscribe — $12/month
-              </CtaButton>
+              <div className="space-y-3">
+                <CtaButton
+                  variant="primary"
+                  loading={loadingPlan === "monthly"}
+                  disabled={loadingPlan !== null}
+                  onClick={() => void handleCheckout("monthly")}
+                >
+                  Subscribe — $12/month
+                </CtaButton>
+                {/* RR-478: the same month and price, without the renewal */}
+                <CtaButton
+                  variant="secondary"
+                  loading={loadingPlan === "month-pass"}
+                  disabled={loadingPlan !== null}
+                  onClick={() => void handleCheckout("month-pass")}
+                >
+                  One month only — $12 once
+                </CtaButton>
+                <p className="text-center text-xs text-plum-soft">
+                  The one-month pass ends by itself. It does not renew.
+                </p>
+              </div>
             )}
           </div>
         </div>

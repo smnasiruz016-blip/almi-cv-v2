@@ -113,13 +113,13 @@ export function SiteHeader({ isLoggedIn: serverSignedIn }: { isLoggedIn: boolean
                   </Link>
                   <Link
                     href="/login"
-                    className="hidden text-sm font-medium text-plum-soft transition hover:text-coral sm:inline-flex"
+                    className="signed-out-only hidden text-sm font-medium text-plum-soft transition hover:text-coral sm:inline-flex"
                   >
                     Log in
                   </Link>
                   <Link
                     href="/signup"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-pill bg-coral-deep px-5 py-3 text-sm font-semibold text-white shadow-warm-card transition hover:-translate-y-0.5 hover:bg-coral-ink focus:outline-none focus:ring-4 focus:ring-coral/30"
+                    className="signed-out-only inline-flex min-h-[44px] items-center justify-center gap-2 rounded-pill bg-coral-deep px-5 py-3 text-sm font-semibold text-white shadow-warm-card transition hover:-translate-y-0.5 hover:bg-coral-ink focus:outline-none focus:ring-4 focus:ring-coral/30"
                   >
                     Build 3 CVs free
                     <ArrowRight className="h-4 w-4" />

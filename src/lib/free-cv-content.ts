@@ -72,7 +72,7 @@ export const FREE_CV_CONTENT: Record<string, FreeCvContent> = {
     formatNotes: [
       "A US résumé is usually one page (two for experienced candidates) and reverse-chronological.",
       "No photo, date of birth, or marital status is included, largely for anti-discrimination reasons.",
-      "Most employers screen with applicant-tracking systems, so a clean, single-column layout reads best.",
+      "Many employers screen with applicant-tracking systems, so a clean, single-column layout reads best.",
       "A short summary or skills section near the top is common, with skills tied to concrete results.",
       "References are normally given on request rather than listed on the document.",
     ],

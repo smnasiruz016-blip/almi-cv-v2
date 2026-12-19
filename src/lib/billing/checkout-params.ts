@@ -1,4 +1,5 @@
 import type Stripe from "stripe";
+import { PASS, PASS_NOTE } from "./month-pass";
 
 /**
  * RR-391 (owner, 7 Nov 2026: no trial, "the new offer from now on") · the Checkout Session for a new
@@ -13,6 +14,8 @@ export function checkoutSessionParams(input: {
   planLabel: string;
   successUrl: string;
   cancelUrl: string;
+  /** RR-478: one month that ends by itself (month-pass.ts) */
+  pass?: boolean;
 }): Stripe.Checkout.SessionCreateParams {
   return {
     mode: "subscription",
@@ -21,9 +24,10 @@ export function checkoutSessionParams(input: {
     // The card is taken at checkout and the first $12 is charged then.
     payment_method_collection: "always",
     subscription_data: {
-      metadata: { userId: input.userId, plan: input.planLabel },
+      metadata: { userId: input.userId, plan: input.planLabel, ...(input.pass ? { pass: PASS } : {}) },
     },
     metadata: { userId: input.userId, plan: input.planLabel, product: "almi-cv" }, // product = routing key for almi-billing-router
+    ...(input.pass ? { custom_text: { submit: { message: PASS_NOTE } } } : {}),
     allow_promotion_codes: true,
     success_url: input.successUrl,
     cancel_url: input.cancelUrl,

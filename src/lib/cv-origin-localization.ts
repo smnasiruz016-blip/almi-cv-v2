@@ -180,13 +180,13 @@ const BUILDERS: Record<string, Builder> = {
   india: (d) => {
     const body = destBody(d);
     return {
-      subHook: `From India, the CV that works for ${body} is an ATS-friendly, metrics-led resume aimed at the skilled roles that also matter for migration. This guide leads with that: beat the ATS, quantify everything, and target the occupations ${body} actually hires and (where relevant) tracks for PR.`,
+      subHook: `From India, the CV that works for ${body} is an ATS-friendly, metrics-led resume aimed at the skilled roles that also matter for migration. This guide leads with that: keep it readable for ATS software, quantify everything, and target the occupations ${body} actually hires and (where relevant) tracks for PR.`,
       heading: `Coming from India: an ATS-friendly CV for ${body} skilled roles`,
       paras: [
         `Indian applicants tend to write long, duty-heavy CVs; ${body} recruiters and their ATS reward short, quantified, keyword-matched ones. Targeting a recognised skilled occupation also keeps your CV aligned with any PR or work-visa route you're pursuing.`,
       ],
       bullets: [
-        `Beat the ATS: single column, standard section names, no tables-as-layout or text-in-images, and the job description's keywords mirrored in your wording.`,
+        `Make it readable for ATS software: single column, standard section names, no tables-as-layout or text-in-images, and the job description's keywords mirrored in your wording.`,
         `Quantify everything: replace "responsible for" lines with outcomes — revenue, users, latency, cost saved, team size. Numbers are what separate shortlisted CVs.`,
         `Target a recognised skilled role: align your title and skills with the occupation you're applying under, so the same CV supports both the job and any ${body} skilled/PR route.`,
         presentationLine("india", d),

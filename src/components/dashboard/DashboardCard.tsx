@@ -8,6 +8,7 @@ import { TemplateThumbnail } from "@/components/templates/TemplateThumbnail";
 import { CVCardMenu } from "@/components/dashboard/CVCardMenu";
 import { updateResume } from "@/lib/resume-actions";
 import { getTemplate } from "@/lib/templates";
+import { localizeForRender } from "@/lib/cv/cv-languages";
 import type { CVData } from "@/lib/cv-types";
 
 export function DashboardCard({
@@ -119,7 +120,8 @@ export function DashboardCard({
         aria-label={`Open ${title} in editor`}
         tabIndex={renaming ? -1 : 0}
       >
-        <TemplateThumbnail template={template} data={data} scale={0.3} />
+        {/* RR-478: the sheet mirrors, the card stays left to right (its scale origin is the left corner) */}
+        <TemplateThumbnail template={template} data={localizeForRender(data)} scale={0.3} />
       </Link>
 
       <div className="mt-4 flex items-center justify-between">

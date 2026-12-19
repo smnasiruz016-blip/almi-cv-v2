@@ -9,6 +9,7 @@ import {
   priceIdToPlanLabel,
 } from "@/lib/billing/plans";
 import { sendSubscriptionConfirmationEmail } from "@/lib/email";
+import { endPassAfterOneMonth, needsPassEnd, PASS } from "@/lib/billing/month-pass";
 
 // Stripe needs the raw request body for signature verification — must
 // not run through Next's static optimization or any caching layer.
@@ -131,7 +132,8 @@ async function handleCheckoutCompleted(
   }
 
   const stripe = getStripeClient();
-  const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+  // RR-478: a one-month pass is set to end now. A failure throws: 500, and Stripe sends the event again.
+  const subscription = await endPassAfterOneMonth(stripe, await stripe.subscriptions.retrieve(subscriptionId));
   await syncSubscriptionToUser(userId, subscription);
 
   // Subscription confirmation email — fires once per checkout (this event is
@@ -150,6 +152,7 @@ async function handleCheckoutCompleted(
         isTrial: subscription.status === "trialing",
         trialEnd: toDateOrNull(subscription.trial_end),
         planLabel: priceId ? priceIdToPlanLabel(priceId) : null,
+        pass: subscription.metadata?.pass === PASS,
       });
     }
   } catch (err) {
@@ -174,7 +177,8 @@ async function handleSubscriptionEvent(
     });
     return;
   }
-  await syncSubscriptionToUser(user.id, subscription);
+  // RR-478: a second chance, should the checkout event not have set the pass to end
+  await syncSubscriptionToUser(user.id, needsPassEnd(subscription) ? await endPassAfterOneMonth(getStripeClient(), subscription) : subscription);
 }
 
 async function handleSubscriptionDeleted(

@@ -1,34 +1,15 @@
-export const SUPPORTED_LANGUAGES = [
-  { code: "en", name: "English", nativeName: "English" },
-  { code: "ur", name: "Urdu", nativeName: "اردو" },
-  { code: "ar", name: "Arabic", nativeName: "العربية" },
-  { code: "es", name: "Spanish", nativeName: "Español" },
-  { code: "fr", name: "French", nativeName: "Français" },
-  { code: "de", name: "German", nativeName: "Deutsch" },
-  { code: "it", name: "Italian", nativeName: "Italiano" },
-  { code: "pt", name: "Portuguese", nativeName: "Português" },
-  { code: "zh", name: "Mandarin Chinese", nativeName: "中文" },
-] as const;
+import { CV_LANGUAGES, isRtlLanguage } from "@/lib/cv/cv-languages";
 
-export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]["code"];
+// RR-478: the language list lives in src/lib/cv/cv-languages.ts (one list for the translator, the editor and the pages).
+export const SUPPORTED_LANGUAGES = CV_LANGUAGES;
 
-export const LANGUAGE_NAME: Record<SupportedLanguage, string> = {
-  en: "English",
-  ur: "Urdu (اردو)",
-  ar: "Arabic (العربية)",
-  es: "Spanish (Español)",
-  fr: "French (Français)",
-  de: "German (Deutsch)",
-  it: "Italian (Italiano)",
-  pt: "Portuguese (Português)",
-  zh: "Mandarin Chinese (中文)",
-};
+export type SupportedLanguage = (typeof CV_LANGUAGES)[number]["code"];
 
-export const RTL_LANGUAGES: ReadonlyArray<SupportedLanguage> = ["ur", "ar"];
+export const LANGUAGE_NAME = Object.fromEntries(
+  CV_LANGUAGES.map((l) => [l.code, l.name === l.nativeName ? l.name : `${l.name} (${l.nativeName})`]),
+) as Record<SupportedLanguage, string>;
 
-export function isRTL(lang: SupportedLanguage): boolean {
-  return RTL_LANGUAGES.includes(lang);
-}
+export const isRTL = (lang: SupportedLanguage): boolean => isRtlLanguage(lang);
 
 export function isSupportedLanguage(code: string): code is SupportedLanguage {
   return SUPPORTED_LANGUAGES.some((l) => l.code === code);

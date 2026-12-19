@@ -40,7 +40,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   // This is the family pattern (see almi-prep-v2) and it is what lets the price
   // live in a server-only env var: the client has no price ID to leak, to go
   // stale, or to swap for the retired $60/year one.
-  const priceId = body.plan === "monthly" ? STRIPE_PRICE_MONTHLY : "";
+  const priceId = body.plan === "monthly" || body.plan === "month-pass" ? STRIPE_PRICE_MONTHLY : ""; // RR-478: the pass is the same price, ended after a month
   if (!priceIdToPlanLabel(priceId)) {
     return NextResponse.json(
       { error: "Invalid plan selection" },
@@ -67,6 +67,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       name: user.name,
       priceId,
       returnTo: safeReturn,
+      pass: body.plan === "month-pass",
     });
     return NextResponse.json({ url: result.url });
   } catch (err) {

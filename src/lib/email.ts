@@ -221,6 +221,8 @@ function renderSubscriptionHtml(input: {
   isTrial: boolean;
   trialEnd?: Date | null;
   planLabel?: string | null;
+  /** RR-478: the one-month pass */
+  pass?: boolean;
 }): string {
   const dashboardUrl = `${SITE_URL}/dashboard`;
   const accountUrl = `${SITE_URL}/account`;
@@ -236,7 +238,9 @@ function renderSubscriptionHtml(input: {
            ? `<p style="margin:0 0 16px 0;">You will not be charged until <strong>${trialEndStr}</strong>. If AlmiCV Pro isn't right for you, cancel any time before then from your account and you won't pay anything.</p>`
            : `<p style="margin:0 0 16px 0;">You can cancel any time before your trial ends from your account, and you won't be charged.</p>`
        }`
-    : `<p style="margin:0 0 16px 0;">Your ${plan} subscription is active, and you now have full access to every Pro feature.</p>`;
+    : input.pass
+      ? `<p style="margin:0 0 16px 0;">Your one-month pass is active, and you now have full access to every Pro feature. It ends by itself after one month and does not renew.</p>`
+      : `<p style="margin:0 0 16px 0;">Your ${plan} subscription is active, and you now have full access to every Pro feature.</p>`;
 
   return shell(
     input.isTrial ? "Your AlmiCV trial has started" : "Your AlmiCV Pro is active",
@@ -255,6 +259,8 @@ function renderSubscriptionText(input: {
   isTrial: boolean;
   trialEnd?: Date | null;
   planLabel?: string | null;
+  /** RR-478: the one-month pass */
+  pass?: boolean;
 }): string {
   const g = input.name?.trim()
     ? `Assalam o alaikum ${input.name.trim()},`
@@ -267,7 +273,9 @@ function renderSubscriptionText(input: {
           ? `You will not be charged until ${trialEndStr}. If AlmiCV Pro isn't right for you, cancel any time before then from your account and you won't pay anything.`
           : `You can cancel any time before your trial ends from your account, and you won't be charged.`
       }`
-    : `Your ${plan} subscription is active, and you now have full access to every Pro feature.`;
+    : input.pass
+      ? `Your one-month pass is active, and you now have full access to every Pro feature. It ends by itself after one month and does not renew.`
+      : `Your ${plan} subscription is active, and you now have full access to every Pro feature.`;
 
   return `${g}
 
@@ -289,6 +297,8 @@ export async function sendSubscriptionConfirmationEmail(input: {
   isTrial: boolean;
   trialEnd?: Date | null;
   planLabel?: string | null;
+  /** RR-478: the one-month pass */
+  pass?: boolean;
 }): Promise<void> {
   const client = getResendClient();
   const result = await client.emails.send({
