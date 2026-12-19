@@ -65,6 +65,8 @@ export async function createCheckoutSession(input: {
    * here instead of /account?upgraded=true so the user lands right
    * back where they came from (e.g., /cv/new?template=<slug>). */
   returnTo?: string;
+  /** RR-478: the one-month pass */
+  pass?: boolean;
 }): Promise<{ url: string }> {
   const planLabel = priceIdToPlanLabel(input.priceId);
   if (!planLabel) {
@@ -94,7 +96,7 @@ export async function createCheckoutSession(input: {
   const stripe = getStripeClient();
   // RR-391: no trial for a new subscriber (src/lib/billing/checkout-params.ts)
   const session = await stripe.checkout.sessions.create(
-    checkoutSessionParams({ customerId, priceId: input.priceId, userId: input.userId, planLabel, successUrl: `${baseUrl}${successPath}`, cancelUrl: `${baseUrl}${cancelPath}` }),
+    checkoutSessionParams({ customerId, priceId: input.priceId, userId: input.userId, planLabel, successUrl: `${baseUrl}${successPath}`, cancelUrl: `${baseUrl}${cancelPath}`, pass: input.pass }),
   );
 
 

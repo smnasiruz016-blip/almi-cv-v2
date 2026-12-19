@@ -25,6 +25,7 @@ import type {
 } from "@/lib/cv-types";
 import { ACCENTS, BODY_FONTS, HEADING_FONTS, THEMES } from "@/lib/cv-themes";
 import { isRichTextEmpty, stripRichText } from "@/lib/rich-text";
+import { CountryDetails, CvLanguageField } from "./CountryDetails";
 import { RichTextEditor } from "./RichTextEditor";
 import { ImproveButton } from "./ImproveButton";
 import { GenerateSummaryModal } from "./GenerateSummaryModal";
@@ -559,7 +560,9 @@ function MultilineList({
 export function CVEditorSidebar({
   data,
   onChange,
+  templateSlug,
 }: {
+  templateSlug?: string;
   data: CVData;
   onChange: (data: CVData) => void;
 }) {
@@ -879,7 +882,7 @@ export function CVEditorSidebar({
       <div className="mb-2 rounded-2xl border border-plum/10 bg-cream-soft/60 p-4">
         <p className="text-xs font-medium text-plum">Want a different look?</p>
         <p className="mt-1 text-xs text-plum-soft">
-          Each AlmiCV template is a complete, ATS-safe design — colors,
+          Each AlmiCV template is a complete design — colors,
           fonts, and layout curated together. To change the styling, switch
           to a different template.
         </p>
@@ -895,6 +898,7 @@ export function CVEditorSidebar({
 
       {/* BASICS */}
       <SectionAccordion title="Basics" defaultOpen>
+        <CvLanguageField data={data} onChange={onChange} inputClass={inputClass} />
         <Field label="Full name">
           <input
             className={inputClass}
@@ -959,6 +963,9 @@ export function CVEditorSidebar({
           />
         </Field>
       </SectionAccordion>
+
+      {/* RR-478 · what the chosen country format adds */}
+      <CountryDetails data={data} onChange={onChange} templateSlug={templateSlug} inputClass={inputClass} addButtonClass={addButtonClass} Accordion={SectionAccordion} />
 
       {/* EXPERIENCE */}
       <SectionAccordion title="Experience">
@@ -1250,16 +1257,16 @@ export function CVEditorSidebar({
                 />
               </Field>
               <Field label="Level">
-                <select
+                {/* RR-478: a list to pick from, and free text (C1, "Muttersprache"): an imported level is never swapped for another */}
+                <input
                   className={inputClass}
+                  list="cv-language-levels"
                   value={lang.level}
                   onChange={(e) => update("level", e.target.value)}
-                >
-                  <option>Native</option>
-                  <option>Professional</option>
-                  <option>Conversational</option>
-                  <option>Basic</option>
-                </select>
+                />
+                <datalist id="cv-language-levels">
+                  {["Native", "Professional", "Conversational", "Basic", "C2", "C1", "B2", "B1", "A2", "A1"].map((l) => <option key={l} value={l} />)}
+                </datalist>
               </Field>
             </ArrayEntry>
           );

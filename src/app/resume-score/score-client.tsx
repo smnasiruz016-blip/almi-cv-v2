@@ -194,7 +194,7 @@ export function ScoreClient() {
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-plum-soft">
             Build a polished, tailored CV with AlmiCV — premium templates, AI
-            writing helper, and live ATS scoring. 3 free CVs (without AI),
+            writing helper, and an ATS check. 3 free CVs (without AI),
             then $12/month for AI and unlimited CVs.
           </p>
           <Link
@@ -256,7 +256,7 @@ export function ScoreClient() {
                 : "text-plum-soft"
             }
           >
-            {text.length.toLocaleString()} / {MAX_TEXT.toLocaleString()}
+            {text.length.toLocaleString("en-US")} / {MAX_TEXT.toLocaleString("en-US")}
             {trimmedLen > 0 && trimmedLen < MIN_TEXT && (
               <span className="ml-1">· need at least {MIN_TEXT}</span>
             )}

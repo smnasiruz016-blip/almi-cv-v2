@@ -72,10 +72,16 @@ export async function renderResumePdf({
     // print-mode A4 = ~1122.5px while paginated articles enforce minHeight
     // 1123, so each spills 0.5px into a phantom page. Cap pageRanges to the
     // real article count to drop those trailing blanks.
-    const articleCount = await page.evaluate(
-      () => document.querySelectorAll(".print-target article").length,
+    //
+    // RR-478: an <article> is NOT always one page. Most templates are one article that grows with the text, so the old
+    // count (1) cut a two-page CV off after page 1. Each article now counts the A4 pages its height needs, measured as
+    // it prints; 4px of tolerance keeps the 0.5px spill from adding a blank page.
+    await page.emulateMediaType("print");
+    const pageCount = await page.evaluate(() =>
+      [...document.querySelectorAll(".print-target article")].reduce(
+        (n, a) => n + Math.max(1, Math.ceil((a.getBoundingClientRect().height - 4) / 1122.5)), 0),
     );
-    const pageRanges = articleCount > 0 ? `1-${articleCount}` : "";
+    const pageRanges = pageCount > 0 ? `1-${pageCount}` : "";
 
     const pdf = await page.pdf({
       format: "A4",

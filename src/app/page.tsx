@@ -14,6 +14,8 @@ import SHOWCASE from "@/components/templates/showcase.generated.json";
 type ShowcaseTemplate = { slug: string; name: string };
 import { LazyCVPreview } from "@/components/templates/LazyCVPreview";
 import { SiteHeader } from "@/components/site-header";
+import { CountryFormatsSection } from "@/components/country-formats-section";
+import { TRANSLATOR_LANGUAGE_COUNT } from "@/lib/cv/cv-languages";
 import { PricingClient } from "@/app/pricing/pricing-client";
 import type { Metadata } from "next";
 
@@ -65,7 +67,7 @@ const BENEFITS = [
   {
     icon: Zap,
     title: "Unlimited CVs — one for every job",
-    body: "The secret to beating the filter is tailoring each resume to each posting. On Pro, that's unlimited. Most builders charge per download for this. We don't.",
+    body: "Match each CV to its posting. On Pro, that's unlimited. Many big builders give free users only a plain-text or branded file and put the PDF behind a paid trial that renews by itself (checked 18 December 2026). Here your first 3 CVs download free as PDF and Word, with no watermark.",
   },
 ];
 
@@ -94,19 +96,27 @@ const FAQS = [
   },
   {
     q: "Is AlmiCV free?",
-    a: "Yes, for 3 CVs: every template and a PDF download with no watermark, no card needed. AI writing, scoring and tailoring, and unlimited CVs, are in the $12/month plan. Cancel any time. No download paywall, no weekly-billing trick.",
+    a: "Yes, for 3 CVs: every template, PDF and Word downloads with no watermark, the job keyword match, and no card needed. AI writing, scoring and tailoring, and unlimited CVs, are in the $12/month plan. Cancel any time. No download paywall, no weekly-billing trick.",
   },
   {
     q: "What does AlmiCV cost after the free CVs?",
-    a: "$12/month, flat, for AI and unlimited CVs. No per-download charges and no download paywall. Cancel any time.",
+    a: "$12/month, flat, for AI and unlimited CVs. Many big builders put the PDF behind a paid trial that renews by itself; here downloads are never charged. Cancel any time, or take one month only: $12 once, and it ends by itself.",
   },
   {
     q: "Will the AI make my resume sound generic?",
-    a: "Never. It sharpens your words. You stay in control of every line.",
+    a: "It works from your own words, and you accept or change every line.",
   },
   {
     q: "Can I make a different CV for each job?",
-    a: "Unlimited on Pro — which is exactly how you beat the ATS filter.",
+    a: "Yes. On Pro it is unlimited. The free job match shows which key words from the posting are missing from your CV.",
+  },
+  {
+    q: "Can I import my old CV or my LinkedIn profile?",
+    a: "Yes. Upload a PDF, a Word file or the PDF that LinkedIn saves for you. We fill in the fields, you check them. The file is read once and not stored.",
+  },
+  {
+    q: "Can I make a CV in Arabic or Urdu?",
+    a: `Yes. Headings and reading direction change with the CV language, and the PDF and Word files read right to left. On Pro, the AI translates your CV into ${TRANSLATOR_LANGUAGE_COUNT} languages; please have a speaker check the result.`,
   },
 ];
 
@@ -137,6 +147,11 @@ export default async function HomePage() {
       <TrustBar />
       <ProblemSection />
       <BenefitsSection />
+      <Section className="bg-cream py-24">
+        <Container>
+          <CountryFormatsSection isLoggedIn={isLoggedIn} />
+        </Container>
+      </Section>
       <TemplatesShowcaseSection templates={showcaseTemplates} isLoggedIn={isLoggedIn} />
       <HowItWorksSection />
       <PricingSection
@@ -194,7 +209,7 @@ function HeroSection({ isLoggedIn }: { isLoggedIn: boolean }) {
               AI Resume Builder with an ATS Check
             </h1>
             <p className="mt-3 max-w-xl text-balance text-5xl font-medium leading-[1.05] text-plum lg:text-6xl xl:text-7xl">
-              The CV that gets you{" "}
+              The CV that helps you get{" "}
               <span className="text-coral-deep">the interview.</span>
             </p>
             <p className="mt-6 max-w-md text-lg text-plum-soft">
@@ -244,8 +259,7 @@ function ProblemSection() {
       <Container>
         <div className="mx-auto max-w-3xl">
           <h2 className="text-balance text-4xl font-medium leading-tight text-plum">
-            You&apos;re not losing jobs to better candidates. You&apos;re losing
-            them to a document nobody could read properly.
+            A good CV can still be lost if the software cannot read it.
           </h2>
           <p className="mt-6 text-lg leading-8 text-plum-soft">
             What actually happens after you hit “apply” is quieter. An Applicant
@@ -256,15 +270,14 @@ function ProblemSection() {
             you the reason.
           </p>
           <p className="mt-4 text-lg leading-8 text-plum-soft">
-            The good news is that this part is fixable. Most large employers run
-            your CV through ATS software before a human reads it — and a CV that
-            parses cleanly is the difference between your content being seen and
-            being skipped.
+            The good news is that this part is fixable. Many large employers
+            put your CV through ATS software before a person reads it, and a CV
+            that the software reads cleanly keeps all of your content in view.
           </p>
           <p className="mt-4 text-lg leading-8 text-plum-soft">
-            AlmiCV ends the guessing. Our ATS resume checker scores your CV the
-            way the software does, shows you exactly what&apos;s killing it, and
-            helps you fix it — before you apply.
+            AlmiCV ends the guessing. Our ATS check looks at the structure and
+            the key words of your CV, shows you what is missing, and helps you
+            fix it before you apply.
           </p>
         </div>
       </Container>
@@ -279,7 +292,7 @@ function BenefitsSection() {
       <Container>
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance text-4xl text-plum">
-            Everything your resume needs to beat the ATS.
+            Everything your CV needs, in one place.
           </h2>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -409,8 +422,8 @@ function PricingSection({
             3 free CVs. Then one plan: $12/month.
           </h2>
           <p className="mt-3 text-base leading-7 text-plum-soft">
-            Your first 3 CVs are free: every template, a PDF download with no
-            watermark, no card. $12/month adds full AI and the ATS check, with
+            Your first 3 CVs are free: every template, PDF and Word downloads
+            with no watermark, no card. $12/month adds full AI and the ATS check, with
             unlimited CVs. We charge $12, flat, with no download paywall and no tricks —
             because we&apos;d rather you stayed for being good than for being
             trapped.
@@ -463,8 +476,7 @@ function FinalCTASection({ isLoggedIn }: { isLoggedIn: boolean }) {
             Stop letting a parsing error decide your future.
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-cream/70">
-            Build a CV that beats the ATS and reaches a human — and gets you the
-            interview.
+            Build a CV that software can read and people want to read.
           </p>
           <div className="mt-10 flex justify-center">
             <PrimaryCTA isLoggedIn={isLoggedIn} />

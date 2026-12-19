@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   Check,
   Download,
+  FileText,
   Languages,
   Loader2,
   Mail,
@@ -16,6 +17,8 @@ import {
   RotateCcw,
   Save,
   Sparkles,
+  Target,
+  X,
 } from "lucide-react";
 import { CVEditorSidebar } from "@/components/editor/CVEditorSidebar";
 import { GenerateCoverLetterModal } from "@/components/editor/GenerateCoverLetterModal";
@@ -23,7 +26,12 @@ import { TranslateCvModal } from "@/components/editor/TranslateCvModal";
 import { ChatLauncher } from "@/components/chat/ChatLauncher";
 import { ThemeCustomizer, type ThemeConfig } from "@/components/editor/ThemeCustomizer";
 import { updateResume } from "@/lib/resume-actions";
-import { downloadCvPdf } from "@/lib/download-pdf";
+import { downloadCvPdf, downloadCvDocx } from "@/lib/download-pdf";
+import { JobMatch } from "@/components/ats/JobMatch";
+import { CvLocale } from "@/components/cv-locale";
+import { FitA4 } from "@/components/editor/FitA4";
+import { localizeForRender, isRtlLanguage } from "@/lib/cv/cv-languages";
+import { countryFormat } from "@/lib/cv/country-formats";
 import { useToast } from "@/components/ui/Toast";
 import type { CVData } from "@/lib/cv-types";
 import { getTemplate } from "@/lib/templates";
@@ -56,6 +64,9 @@ export function EditorClient({
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("saved");
   const [justSaved, setJustSaved] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [makingDocx, setMakingDocx] = useState(false);
+  const [matchOpen, setMatchOpen] = useState(false);
+  const shown = localizeForRender(cvData); // RR-478: headings, dates and phone in the CV's language
   const [restoreOpen, setRestoreOpen] = useState(false);
   const [coverLetterOpen, setCoverLetterOpen] = useState(false);
   const [translateOpen, setTranslateOpen] = useState(false);
@@ -278,6 +289,36 @@ export function EditorClient({
               )}
               {downloading ? "Generating…" : "Download PDF"}
             </button>
+            <button
+              type="button"
+              disabled={makingDocx}
+              title="The same content in a clean Word layout you can edit"
+              onClick={async () => {
+                if (makingDocx) return;
+                setMakingDocx(true);
+                try {
+                  await flushSave();
+                  await downloadCvDocx(resumeId);
+                  showToast("Word file downloaded: same content, clean editable layout", "success");
+                } catch {
+                  showToast("Couldn't make the Word file, please try again", "error");
+                } finally {
+                  setMakingDocx(false);
+                }
+              }}
+              className="inline-flex items-center gap-2 rounded-pill bg-coral px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-coral-deep focus:outline-none focus:ring-4 focus:ring-coral/30 disabled:opacity-70"
+            >
+              {makingDocx ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
+              {makingDocx ? "Making…" : "Word (.docx)"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMatchOpen(true)}
+              className="inline-flex items-center gap-2 rounded-pill border border-plum/15 px-4 py-2 text-sm font-medium text-plum transition-colors hover:bg-plum/5"
+            >
+              <Target className="h-4 w-4" />
+              Match a job
+            </button>
             <a
               href={`/cv/${resumeId}/print`}
               target="_blank"
@@ -340,7 +381,7 @@ export function EditorClient({
               onChange={(updated) => setTheme((prev) => ({ ...prev, ...updated }))}
             />
 
-            <CVEditorSidebar data={cvData} onChange={setCvData} />
+            <CVEditorSidebar data={cvData} onChange={setCvData} templateSlug={templateSlug} />
           </div>
         </aside>
         <main
@@ -353,6 +394,11 @@ export function EditorClient({
           <p className="print-hide mb-3 text-xs uppercase tracking-widest text-plum-soft">
             Live preview · A4
           </p>
+          {isRtlLanguage(cvData.language) && !countryFormat(templateSlug) && (
+            <p className="print-hide mb-4 w-full max-w-[600px] rounded-lg border border-plum/15 bg-white px-4 py-3 text-sm text-plum-soft">
+              Your CV reads right to left. The six country formats are built for that. In other designs some lines or bullets may sit on the wrong side.
+            </p>
+          )}
           {isBlankCV(cvData) && (
             <div className="print-hide mb-4 w-full max-w-[600px] rounded-lg border border-plum/15 bg-white px-4 py-3 text-center">
               <p className="mb-2 text-sm text-plum-soft">
@@ -370,7 +416,7 @@ export function EditorClient({
             </div>
           )}
           <div 
-            className={`print-target w-full max-w-[600px] transition-all duration-150 ${theme.fontFamily}`}
+            className={`print-target w-full max-w-[794px] ${theme.fontFamily}`}
             style={{
               ["--almi-primary" as any]: theme.primary,
               ["--almi-secondary" as any]: theme.secondary,
@@ -378,16 +424,20 @@ export function EditorClient({
               ["--almi-text" as any]: theme.textColor,
             }}
           >
+            <FitA4>
+            <CvLocale data={cvData}>
             {/* Batch 3 templates consume CD's pseudo-CVData shape; adapt
              *  at the boundary. Batch 1+2 templates take CVData directly. */}
             <TemplateComponent
               data={
                 (isBatch3Slug(templateSlug)
-                  ? toCDShape(cvData)
-                  : cvData) as unknown as CVData
+                  ? toCDShape(shown)
+                  : shown) as unknown as CVData
               }
               paginated
             />
+            </CvLocale>
+            </FitA4>
           </div>
         </main>
       </div>
@@ -422,6 +472,18 @@ export function EditorClient({
         onClose={() => setTranslateOpen(false)}
         cvId={resumeId}
       />
+
+      {matchOpen && (
+        <div className="print-hide fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-plum/40 p-4" onClick={() => setMatchOpen(false)}>
+          <div role="dialog" aria-modal="true" aria-label="Match a job" className="my-6 w-full max-w-2xl rounded-2xl bg-cream p-6 shadow-warm-card" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.key === "Escape" && setMatchOpen(false)}>
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-xl font-semibold text-plum">Match this CV to a job</h2>
+              <button type="button" autoFocus aria-label="Close" onClick={() => setMatchOpen(false)} className="inline-flex h-10 w-10 items-center justify-center rounded-full text-plum hover:bg-plum/5"><X className="h-5 w-5" /></button>
+            </div>
+            <JobMatch cv={cvData} />
+          </div>
+        </div>
+      )}
 
       <ChatLauncher cvId={resumeId} />
     </div>

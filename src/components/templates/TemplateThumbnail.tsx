@@ -1,5 +1,6 @@
 import type { CVData } from "@/lib/cv-types";
 import type { TemplateMeta } from "@/lib/templates";
+import { CvLocale } from "@/components/cv-locale";
 
 // Renders the template Component at small scale for dashboard cards.
 // Now that TemplateMeta.sampleData was removed in PR #53, callers must
@@ -31,7 +32,9 @@ export function TemplateThumbnail({
           transformOrigin: "top left",
         }}
       >
-        <Component data={data} paginated={false} />
+        <CvLocale data={data}>
+          <Component data={data} paginated={false} />
+        </CvLocale>
       </div>
     </div>
   );

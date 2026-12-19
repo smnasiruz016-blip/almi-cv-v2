@@ -14,6 +14,7 @@
 
 import type { CVData, SectionLabels } from "@/lib/cv-types";
 import { isRichTextEmpty } from "@/lib/rich-text";
+import { SAMPLE_PERSONAL, SAMPLE_REFERENCES } from "@/lib/cv/country-formats";
 
 export type { CVData } from "@/lib/cv-types";
 
@@ -133,6 +134,9 @@ export const DEFAULT_DATA: CVData = {
     { name: "Certification Name", issuer: "Issuer", year: "2023" },
     { name: "Another Certification", issuer: "Issuer", year: "2022" },
   ],
+  // RR-478: only the country formats read these two
+  personal: { ...SAMPLE_PERSONAL },
+  references: [...SAMPLE_REFERENCES],
 };
 
 /** Tiny merge helper — fills missing fields with defaults without nuking the
@@ -170,6 +174,8 @@ export function mergeWithDefaults(
     style: p.style,
     language: p.language,
     sectionLabels: p.sectionLabels,
+    personal: p.personal ?? DEFAULT_DATA.personal,
+    references: p.references ?? DEFAULT_DATA.references,
   };
 }
 

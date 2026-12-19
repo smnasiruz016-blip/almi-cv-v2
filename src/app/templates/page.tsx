@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import { CountryFormatsSection } from "@/components/country-formats-section";
 import { TEMPLATES, getTagline, getAddedAt } from "@/components/templates/template-registry";
 
 // Gallery order: newest templates first (by addedAt) so visitors see the
@@ -24,7 +25,7 @@ export const revalidate = 86400;
 
 export const metadata = {
   title: "CV templates · AlmiCV",
-  description: `${TEMPLATES.length} production-ready CV templates — pick a layout and start your CV in under a minute. ATS-safe and A4-print-ready.`,
+  description: `${TEMPLATES.length} CV templates, with country formats for the EU, Germany, the US, the UK, the Gulf and Pakistan. Free PDF and Word downloads.`,
   alternates: { canonical: "https://almicv.almiworld.com/templates" },
 };
 
@@ -43,11 +44,15 @@ export default async function TemplatesPage() {
               Browse CV templates
             </h1>
             <p className="mt-4 text-lg text-plum-soft">
-              {TEMPLATES.length} industry-tailored layouts — every one ATS-safe, A4-print-ready,
-              and included in the subscription. Click any card to open the editor.
+              {TEMPLATES.length} designs, all free to use, each ready to print. Click any card to open the editor.
             </p>
           </header>
 
+          <div className="mb-16">
+            <CountryFormatsSection isLoggedIn={isLoggedIn} />
+          </div>
+
+          <h2 className="mb-6 font-display text-3xl text-plum">All designs</h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {GALLERY_TEMPLATES.map((t) => {
               const href = isLoggedIn

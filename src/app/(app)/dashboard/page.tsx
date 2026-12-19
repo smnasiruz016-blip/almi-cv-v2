@@ -161,6 +161,12 @@ export default async function DashboardPage() {
             <Plus className="h-4 w-4" />
             New CV
           </Link>
+          <Link
+            href="/cv/import"
+            className="inline-flex items-center justify-center gap-2 rounded-pill border border-plum/15 px-5 py-2.5 text-sm font-medium text-plum transition-colors hover:bg-cream-soft focus:outline-none focus:ring-2 focus:ring-plum/15"
+          >
+            Import a CV or LinkedIn PDF
+          </Link>
         </div>
 
         {resumes.length === 0 ? (

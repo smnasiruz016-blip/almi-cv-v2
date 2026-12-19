@@ -8,7 +8,7 @@ const FAULTS = [
   { rule: "C1 OFFER_LINE", file: "src/lib/billing/plans.ts", from: "3 free CVs (without AI), then ${MONTHLY_PRICE_DISPLAY}", to: "3 free CVs, then ${MONTHLY_PRICE_DISPLAY}" },
   { rule: "C1 free = 3 CVs", file: "src/lib/billing/plans.ts", from: "export const FREE_CV_LIMIT = 3;", to: "export const FREE_CV_LIMIT = 5;" },
   { rule: "C2 real ATS score", file: "src/components/hero-preview.tsx", from: "Your ATS check score", to: "Your real ATS score" },
-  { rule: "C2 competitor prices", file: "src/app/page.tsx", from: "No per-download charges and no download paywall.", to: "resume.io runs ~$389/year." },
+  { rule: "C2 competitor prices", file: "src/app/page.tsx", from: "here downloads are never charged.", to: "resume.io runs ~$389/year." },
   { rule: "C2 recruiter-tested", file: "src/app/page.tsx", from: 'body: "Clean layouts that ATS software can read."', to: 'body: "Recruiter-tested and ATS-safe."' },
   { rule: "C2 premium perk", file: "src/app/pricing/pricing-client.tsx", from: '  "Unlimited CVs",', to: '  "Unlimited CVs",\n  "All premium templates",' },
   { rule: "C3 header follows hint", file: "src/components/site-header.tsx", from: "const isLoggedIn = useSignedInHint(serverSignedIn);", to: "const isLoggedIn = serverSignedIn;" },

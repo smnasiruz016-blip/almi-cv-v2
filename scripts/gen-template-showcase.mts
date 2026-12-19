@@ -59,7 +59,10 @@ const all = (entries as ts.ObjectLiteralExpression[]).map((o, i) => {
   return { slug, name, addedAt: str(o, "addedAt") ?? new Date((base as number) + i * 60_000).toISOString() };
 });
 if (all.length < 50) throw new Error(`template-registry.ts has only ${all.length} entries: refusing to write a showcase from a shrunken registry`);
-const showcase = [...all].sort((a, b) => b.addedAt.localeCompare(a.addedAt)).slice(0, COUNT).map(({ slug, name }) => ({ slug, name }));
+// RR-478: the country formats have their own section on the home page, so they are not shown a second time here
+const country = new Set([...readFileSync("src/lib/cv/country-formats.ts", "utf8").matchAll(/slug: "([^"]+)"/g)].map((m) => m[1]));
+if (country.size !== 6) throw new Error(`country-formats.ts: ${country.size} slugs read, 6 expected`);
+const showcase = all.filter((t) => !country.has(t.slug)).sort((a, b) => b.addedAt.localeCompare(a.addedAt)).slice(0, COUNT).map(({ slug, name }) => ({ slug, name }));
 const text = JSON.stringify(showcase, null, 2) + "\n";
 
 if (process.argv.includes("--check")) {

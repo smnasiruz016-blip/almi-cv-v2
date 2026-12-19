@@ -151,6 +151,17 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
+/* RR-478 · a CV in a right-to-left language, in ANY template (src/components/cv-locale.tsx). Templates name Latin fonts in
+ * inline styles and space their letters: Arabic script is joined, so letter-spacing breaks the words and a Latin font has no
+ * glyphs for it. */
+.cv-rtl, .cv-rtl * { font-family: var(--font-cv-arabic), "Noto Naskh Arabic", "Inter", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; font-style: normal !important; }
+.cv-zh, .cv-zh * { font-family: "Inter", var(--font-cv-chinese), "Noto Sans SC", sans-serif !important; font-style: normal !important; }
+
+@media print { .fit-a4 { zoom: 1 !important; } }
+
+/* RR-478 · a signed-in visitor never sees "Log in", not even for the moment before the page's script runs (src/app/layout.tsx). */
+html[data-signed-in] .signed-out-only { display: none !important; }
+
 .rich-editor-content {
   outline: none;
   min-height: var(--min-height, 80px);

@@ -78,6 +78,22 @@ export type CVData = {
   // Translated section labels. Templates read these with English fallback,
   // so existing CVs without sectionLabels render unchanged.
   sectionLabels?: SectionLabels;
+  // RR-478: the personal block the country formats show (src/lib/cv/country-formats.ts says which format shows what;
+  // a US resume or UK CV never prints them). Plain text, every field optional, only what the user typed.
+  personal?: {
+    dateOfBirth?: string;
+    nationality?: string;
+    maritalStatus?: string;
+    visaStatus?: string;
+    noticePeriod?: string;
+    drivingLicence?: string;
+    fatherName?: string;
+    idNumber?: string;
+    address?: string;
+    signaturePlace?: string;
+    signatureDate?: string;
+  };
+  references?: Array<{ name: string; position?: string; contact?: string }>;
 };
 
 export type LanguageCode =
@@ -89,7 +105,13 @@ export type LanguageCode =
   | "fr"
   | "it"
   | "pt"
-  | "zh";
+  | "zh"
+  | "nl"
+  | "sv"
+  | "da"
+  | "no"
+  | "pl"
+  | "tr";
 
 export type SectionLabels = {
   profile?: string;

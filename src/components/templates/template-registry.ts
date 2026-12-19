@@ -1,6 +1,9 @@
 import type { ComponentType } from "react";
 import type { TemplateProps } from "./types";
 
+// RR-478 · country formats (rules: src/lib/cv/country-formats.ts)
+import { EuropassStyleCV, GermanLebenslauf, USResumeOnePage, UKCVTwoPage, GulfCVPhoto, PakistanCV } from "./CountryCV";
+
 // Added after the last-good registry snapshot (609ce66)
 import { CyberNurseFuturisticTemplate } from "./CyberNurseFuturisticTemplate";
 import NoirBlancCommunication from "./NoirBlancCommunication";
@@ -398,6 +401,78 @@ export function getTagline(t: TemplateMeta): string {
 }
 
 export const TEMPLATES: TemplateMeta[] = [
+  {
+    slug: "europass-style-cv",
+    name: "Europass-style CV",
+    description: "Personal details first, dates and place above each job, languages with CEFR levels. For the EU and EEA.",
+    category: "government",
+    component: EuropassStyleCV,
+    atsSafe: true,
+    supportsPhoto: true,
+    addedAt: "2026-12-19T09:00:00.000Z",
+    suggestedRoles: ["erasmus-student","researcher"],
+    suggestedIndustries: ["education","public-sector"],
+  },
+  {
+    slug: "german-lebenslauf",
+    name: "German Lebenslauf",
+    description: "Tabular German CV: dates on the left, newest first, photo optional, place, date and signature at the end.",
+    category: "professional",
+    component: GermanLebenslauf,
+    atsSafe: true,
+    supportsPhoto: true,
+    addedAt: "2026-12-19T09:00:00.000Z",
+    suggestedRoles: ["pflegefachkraft","mechatronics-technician"],
+    suggestedIndustries: ["healthcare","engineering"],
+  },
+  {
+    slug: "us-resume-one-page",
+    name: "US Resume (one page)",
+    description: "One-page American resume: no photo, no age, no marital status. Results first.",
+    category: "ats-classic",
+    component: USResumeOnePage,
+    atsSafe: true,
+    supportsPhoto: false,
+    addedAt: "2026-12-19T09:00:00.000Z",
+    suggestedRoles: ["us-resume","business-analyst-us"],
+    suggestedIndustries: ["general"],
+  },
+  {
+    slug: "uk-cv-two-page",
+    name: "UK CV (two pages)",
+    description: "British CV: personal statement and key skills first, no photo or date of birth, references on request.",
+    category: "ats-classic",
+    component: UKCVTwoPage,
+    atsSafe: true,
+    supportsPhoto: false,
+    addedAt: "2026-12-19T09:00:00.000Z",
+    suggestedRoles: ["uk-cv","care-assistant-uk"],
+    suggestedIndustries: ["general"],
+  },
+  {
+    slug: "gulf-cv-photo",
+    name: "Gulf CV with Photo",
+    description: "For the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain: photo, nationality, visa status and notice period up front.",
+    category: "professional",
+    component: GulfCVPhoto,
+    atsSafe: true,
+    supportsPhoto: true,
+    addedAt: "2026-12-19T09:00:00.000Z",
+    suggestedRoles: ["gulf-cv","site-supervisor-gulf"],
+    suggestedIndustries: ["construction","hospitality","healthcare"],
+  },
+  {
+    slug: "pakistan-cv",
+    name: "Pakistan CV",
+    description: "Personal details with father's name, education with marks or CGPA, then experience and references.",
+    category: "professional",
+    component: PakistanCV,
+    atsSafe: true,
+    supportsPhoto: true,
+    addedAt: "2026-12-19T09:00:00.000Z",
+    suggestedRoles: ["pakistan-cv","government-officer-pk"],
+    suggestedIndustries: ["general"],
+  },
   {
     slug: "swiss-hairline",
     name: "Swiss Hairline",

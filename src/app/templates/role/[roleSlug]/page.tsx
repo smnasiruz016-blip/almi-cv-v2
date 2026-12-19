@@ -166,8 +166,8 @@ export default async function RoleHubPage({
                   Want a different look?
                 </p>
                 <p className="mt-1 text-sm text-plum-soft">
-                  Browse all {TEMPLATES.length} templates and pick any layout — every one is
-                  ATS-safe, A4-print-ready, and included in the subscription.
+                  Browse all {TEMPLATES.length} templates and pick any layout — each one is
+                  ready to print on A4, and free to use.
                 </p>
                 <Link
                   href="/templates"

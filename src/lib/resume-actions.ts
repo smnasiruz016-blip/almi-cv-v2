@@ -16,6 +16,7 @@ import { userCanAccessTier } from "@/lib/billing/template-access";
 import { getTemplate, isKnownTemplate } from "@/lib/templates";
 import type { CVData, LanguageCode } from "@/lib/cv-types";
 import { SAMPLE_CV_DATA } from "@/lib/cv-sample";
+import { countryFormat, SAMPLE_PERSONAL, SAMPLE_REFERENCES } from "@/lib/cv/country-formats";
 // security: sanitise at the data boundary — see src/lib/sanitize-resume.ts
 import { sanitizeResumeData } from "@/lib/sanitize-resume";
 import type { TranslatedCV } from "@/lib/ai/translate-cv-shared";
@@ -50,6 +51,8 @@ export async function createResume(
    *  empty (templates hide empty sections, so the user starts with a
    *  blank canvas augmented by whatever the PNG provided). */
   seed?: Partial<CVData>,
+  /** RR-478: the title of an imported CV. */
+  title?: string,
 ): Promise<CreateResumeResult> {
   const user = await requireUser();
 
@@ -118,11 +121,13 @@ export async function createResume(
   //     template next to its fully-populated thumbnail.
   const seeded = seed
     ? mergeSeedIntoSkeleton(EMPTY_CV_DATA, seed)
-    : SAMPLE_CV_DATA;
+    : countryFormat(template)
+      ? { ...SAMPLE_CV_DATA, personal: { ...SAMPLE_PERSONAL }, references: [...SAMPLE_REFERENCES] } // RR-478: every field of the country format visible
+      : SAMPLE_CV_DATA;
 
   const createData = {
       userId: user.id,
-      title: "Untitled CV",
+      title: (title ?? "").replace(/\s+/g, " ").trim().slice(0, 120) || "Untitled CV",
       // Phase 4 wired templateSlug as the authoritative column read by
       // the editor + print + admin pipelines. We still write the
       // legacy `template` and `templateKey` columns so dashboards,
@@ -131,7 +136,8 @@ export async function createResume(
       templateKey: template,
       templateSlug: template,
       templateTier: tier === "premium" ? "PREMIUM" : "FREE",
-      isDraft: true,
+      // RR-478: an imported CV is the user's own content, so it is never a reusable draft (/cv/new would hand it out again)
+      isDraft: !seed,
       // security: sanitise at the data boundary — `seed` is caller-supplied
       // (the PNG-import path), so it reaches here without passing the editor.
       data: sanitizeResumeData(seeded) as unknown as Prisma.InputJsonValue,
@@ -210,6 +216,11 @@ function mergeSeedIntoSkeleton(
   if (seed.interests && seed.interests.length > 0) {
     merged.interests = seed.interests;
   }
+  // RR-478: an imported CV brings these too
+  if (seed.awards && seed.awards.length > 0) merged.awards = seed.awards;
+  if (seed.references && seed.references.length > 0) merged.references = seed.references;
+  if (seed.personal) merged.personal = seed.personal;
+  if (seed.language) merged.language = seed.language;
   return merged;
 }
 
@@ -345,6 +356,14 @@ export async function createTranslatedResume(input: {
         t.interests.length === (sourceData.interests ?? []).length
           ? t.interests
           : sourceData.interests,
+      personal: sourceData.personal && {
+        ...sourceData.personal,
+        ...Object.fromEntries(
+          (["nationality", "maritalStatus", "visaStatus", "noticePeriod", "drivingLicence"] as const)
+            .map((k) => [k, (t.personal?.[k] ?? "").trim() || sourceData.personal?.[k]])
+            .filter(([, v]) => v),
+        ),
+      },
       language: input.languageCode,
       sectionLabels: {
         profile: t.sectionLabels.profile,
