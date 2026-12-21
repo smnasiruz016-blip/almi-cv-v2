@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/section";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { isBillingEnabled, getUserPlan } from "@/lib/billing/plans";
+import { getOfferState, offerHeading, offerLine, type OfferState } from "@/lib/billing/offer-for";
 // RR-400: the 12 newest templates as plain data (scripts/gen-template-showcase.mts,
 // run in prebuild). Importing template-registry here made all ~250 "use client"
 // templates client references of the home page and shipped them on every visit.
@@ -139,11 +140,13 @@ export default async function HomePage() {
     });
     if (u) currentPlan = getUserPlan(u);
   }
+  // RR-495: the offer lines say this visitor's own state (a Pro account or a used-up free allowance is never offered "3 free CVs")
+  const offer = await getOfferState();
 
   return (
     <main>
       <SiteHeader isLoggedIn={isLoggedIn} />
-      <HeroSection isLoggedIn={isLoggedIn} />
+      <HeroSection isLoggedIn={isLoggedIn} offer={offer} />
       <TrustBar />
       <ProblemSection />
       <BenefitsSection />
@@ -158,6 +161,7 @@ export default async function HomePage() {
         isLoggedIn={isLoggedIn}
         currentPlan={currentPlan}
         billingEnabled={isBillingEnabled()}
+        offer={offer}
       />
       <FAQSection />
       <FinalCTASection isLoggedIn={isLoggedIn} />
@@ -191,7 +195,7 @@ function PrimaryCTA({
   );
 }
 
-function HeroSection({ isLoggedIn }: { isLoggedIn: boolean }) {
+function HeroSection({ isLoggedIn, offer }: { isLoggedIn: boolean; offer: OfferState }) {
   return (
     <Section className="relative isolate overflow-hidden bg-gradient-to-br from-cream via-cream to-peach pt-20 pb-28 md:min-h-[600px]">
       <div
@@ -224,8 +228,10 @@ function HeroSection({ isLoggedIn }: { isLoggedIn: boolean }) {
               <PrimaryCTA isLoggedIn={isLoggedIn} />
             </div>
             <p className="mt-5 text-sm text-plum-faint">
-              3 free CVs without AI first, then $12/month for AI and unlimited CVs;
-              cancel anytime. No download traps. No weekly-billing tricks.
+              {offer.kind === "signed-out"
+                ? "3 free CVs without AI first, then $12/month for AI and unlimited CVs; cancel anytime."
+                : offerLine(offer)}{" "}
+              No download traps. No weekly-billing tricks.
             </p>
           </div>
           <HeroPreview />
@@ -409,22 +415,24 @@ function PricingSection({
   isLoggedIn,
   currentPlan,
   billingEnabled,
+  offer,
 }: {
   isLoggedIn: boolean;
   currentPlan: "FREE" | "PRO_MONTHLY" | "PRO_YEARLY";
   billingEnabled: boolean;
+  offer: OfferState;
 }) {
   return (
     <Section className="bg-gradient-to-b from-cream to-peach/30 py-24">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance font-display text-4xl text-plum md:text-5xl">
-            3 free CVs. Then one plan: $12/month.
+            {offerHeading(offer)}
           </h2>
           <p className="mt-3 text-base leading-7 text-plum-soft">
-            Your first 3 CVs are free: every template, PDF and Word downloads
-            with no watermark, no card. $12/month adds full AI and the ATS check, with
-            unlimited CVs. We charge $12, flat, with no download paywall and no tricks —
+            {offer.kind === "full"
+              ? "Every template, PDF and Word downloads with no watermark, full AI and the ATS check, with unlimited CVs."
+              : "The first 3 CVs of an account are free: every template, PDF and Word downloads with no watermark, no card. $12/month adds full AI and the ATS check, with unlimited CVs."} We charge $12, flat, with no download paywall and no tricks —
             because we&apos;d rather you stayed for being good than for being
             trapped.
           </p>
@@ -437,7 +445,7 @@ function PricingSection({
           />
         </div>
         <p className="mt-8 text-center text-sm text-plum-faint">
-          3 free CVs (without AI), then $12/month for AI and unlimited CVs. Cancel anytime. No hidden fees.
+          {offerLine(offer)} Cancel anytime. No hidden fees.
         </p>
       </Container>
     </Section>

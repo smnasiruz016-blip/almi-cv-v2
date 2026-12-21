@@ -10,7 +10,7 @@
     "lint": "eslint",
     "postinstall": "prisma generate",
     "verify:price": "node scripts/verify-stripe-price.mjs",
-    "prebuild": "tsx scripts/verify-template-registry.ts && tsx scripts/gen-template-showcase.mts && node scripts/verify-stripe-price.mjs && tsx scripts/verify-paywall.ts && tsx scripts/verify-sanitize.ts && tsx scripts/verify-ai-gate.ts && tsx scripts/verify-no-stat-claims.ts && tsx scripts/verify-content.mts && tsx scripts/verify-conventions.ts && tsx scripts/verify-convention-overlap.ts && node scripts/gates/rr461-cv.mjs && tsx scripts/rr462-pdf-limit-check.ts && node scripts/gates/rr478-cv.mjs && tsx scripts/rr478-check.ts",
+    "prebuild": "tsx scripts/verify-template-registry.ts && tsx scripts/gen-template-showcase.mts && node scripts/verify-stripe-price.mjs && tsx scripts/verify-paywall.ts && tsx scripts/verify-sanitize.ts && tsx scripts/verify-ai-gate.ts && tsx scripts/verify-no-stat-claims.ts && tsx scripts/verify-content.mts && tsx scripts/verify-conventions.ts && tsx scripts/verify-convention-overlap.ts && node scripts/gates/rr461-cv.mjs && tsx scripts/rr462-pdf-limit-check.ts && node scripts/gates/rr478-cv.mjs && tsx scripts/rr478-check.ts && node scripts/gates/rr495-cv-offer.mjs && node scripts/gates/rr495-cv-offer.mjs --red",
     "verify:paywall": "tsx scripts/verify-paywall.ts",
     "verify:sanitize": "tsx scripts/verify-sanitize.ts",
     "verify:ai-gate": "tsx scripts/verify-ai-gate.ts",
@@ -26,7 +26,8 @@
     "verify:template-registry:sabotage": "tsx scripts/verify-template-registry.ts --sabotage",
     "gen:template-showcase": "tsx scripts/gen-template-showcase.mts",
     "gate:rr461": "node scripts/gates/rr461-cv.mjs",
-    "verify:rr461": "node scripts/gates/rr461-cv-sabotage.mjs"
+    "verify:rr461": "node scripts/gates/rr461-cv-sabotage.mjs",
+    "gate:rr495": "node scripts/gates/rr495-cv-offer.mjs && node scripts/gates/rr495-cv-offer.mjs --red"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.91.1",

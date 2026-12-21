@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth";
+import { getOfferState, offerLine } from "@/lib/billing/offer-for";
 import { prisma } from "@/lib/db";
 import { isBillingEnabled, getUserPlan } from "@/lib/billing/plans";
 import { PricingClient } from "./pricing-client";
@@ -22,6 +23,7 @@ export default async function PricingPage({
   const params = await searchParams;
   // Shown when a free user clicks an AI feature, or has used the 3 free CVs (RR-391).
   const softUpgrade = params.from === "ai" || params.from === "free-cvs" || params.from === "expired";
+  const offer = await getOfferState(); // RR-495: the line under the heading says this visitor's own state
 
   let currentPlan: "FREE" | "PRO_MONTHLY" | "PRO_YEARLY" = "FREE";
   if (user) {
@@ -72,8 +74,7 @@ export default async function PricingPage({
             One plan, everything included
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-plum-soft">
-            3 free CVs (without AI), then $12/month for AI and unlimited CVs.
-            Every template and a PDF download with no watermark. Cancel anytime.
+            {offerLine(offer)} Every template and a PDF download with no watermark. Cancel anytime.
           </p>
         </header>
 
