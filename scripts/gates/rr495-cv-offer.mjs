@@ -1,5 +1,6 @@
 // RR-495 · "3 free CVs" / "Build 3 CVs free" is never said to a signed-in account (a Pro account, or one whose free CVs are used).
 // Static pages show it only in <OfferForVisitor signedOut=…>; home and /pricing say the visitor's own state (src/lib/billing/offer-for.ts).
+// RR-495b: a sentence after a {"…"} expression keeps its space ("CVs.We charge" was live): written {" "}Word, never "} Word".
 // Also: the translator count shown anywhere comes from the language list (it said "8 major languages" while the app offers 14).
 // Pure node. RED when a fault comes back.  node scripts/gates/rr495-cv-offer.mjs [--red]
 import { readFileSync } from "node:fs";
@@ -30,6 +31,8 @@ function run(f) {
   ok(/\{!isLoggedIn && " · 3 free CVs \(without AI\) before you subscribe"\}/.test(f["src/app/pricing/pricing-client.tsx"]), "/pricing footnote: the free CVs only for a signed-out visitor");
   ok(/kind === "full"\) return "Your plan includes unlimited CVs and AI\."/.test(f["src/lib/billing/offer-for.ts"]), "offer-for: a full account is told its plan, not an offer");
   ok(/hasFullAccess\(db\)/.test(f["src/lib/billing/offer-for.ts"]) && /prisma\.resume\.count/.test(f["src/lib/billing/offer-for.ts"]), "offer-for: the state comes from the same access rule and CV count as the CV limit");
+  { const g = Object.entries(f).filter(([p]) => p.endsWith(".tsx")).flatMap(([p, s]) => s.split(/\r?\n/).map((l, i) => [p, i + 1, l]).filter(([, , l]) => /["'`]\}[ \t]+[A-Z][a-z]/.test(l)).map(([p, n]) => `${p}:${n}`));
+    ok(!g.length, `no sentence glued to a {"…"} expression (a space before it is dropped)${g.length ? ` (${g.join(" ")})` : ""}`); }
   ok(!/\b8 (major )?languages\b/.test(Object.values(f).join("\n").replace(/\/\/.*$/gm, "")) && /TRANSLATOR_LANGUAGE_COUNT\} languages/.test(f["src/components/cv-master.tsx"]), "the translator count comes from the language list");
 }
 
@@ -44,6 +47,7 @@ if (process.argv.includes("--red")) {
     ["src/app/pricing/pricing-client.tsx", (s) => s.replace('{!isLoggedIn && " · 3 free CVs (without AI) before you subscribe"}', " · 3 free CVs (without AI) before you subscribe")],
     ["src/lib/billing/offer-for.ts", (s) => s.replace('return "Your plan includes unlimited CVs and AI."', "return OFFER_GENERAL")],
     ["src/components/cv-master.tsx", (s) => s.replace("`${TRANSLATOR_LANGUAGE_COUNT} languages`", '"8 major languages"')],
+    ["src/app/page.tsx", (s) => s.replace('unlimited CVs."}{" "}We charge', 'unlimited CVs."} We charge')],
   ];
   let blind = 0;
   for (const [p, change] of plant) {
