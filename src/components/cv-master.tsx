@@ -9,6 +9,8 @@
 
 import { ldJsonSafe } from "@/lib/ldjson";
 import Link from "next/link";
+import { OfferForVisitor, SIGNED_IN_OFFER_NOTE } from "@/components/offer-for-visitor";
+import { TRANSLATOR_LANGUAGE_COUNT } from "@/lib/cv/cv-languages";
 
 const START_FREE_HREF = "/signup";
 const TEMPLATES_HREF = "/templates";
@@ -39,13 +41,30 @@ export function CvMasterHook({
         reads them. A clear layout and the words from the posting give your CV the best start.
       </p>
       <div className="mt-6">
-        <Link
-          href={ctaHref}
-          className="inline-block px-7 py-3.5 rounded-md bg-coral text-white text-base font-semibold hover:bg-coral-deep transition-colors"
-        >
-          Open Dashboard — Build 3 CVs free →
-        </Link>
-        <p className="text-xs text-plum-soft mt-2">3 free CVs (without AI), then $12/month for AI and unlimited CVs.</p>
+        <OfferForVisitor
+          signedOut={
+            <>
+              <Link
+                href={ctaHref}
+                className="inline-block px-7 py-3.5 rounded-md bg-coral text-white text-base font-semibold hover:bg-coral-deep transition-colors"
+              >
+                Open Dashboard — Build 3 CVs free →
+              </Link>
+              <p className="text-xs text-plum-soft mt-2">3 free CVs (without AI), then $12/month for AI and unlimited CVs.</p>
+            </>
+          }
+          signedIn={
+            <>
+              <Link
+                href="/dashboard"
+                className="inline-block px-7 py-3.5 rounded-md bg-coral text-white text-base font-semibold hover:bg-coral-deep transition-colors"
+              >
+                Open dashboard →
+              </Link>
+              <p className="text-xs text-plum-soft mt-2">{SIGNED_IN_OFFER_NOTE}</p>
+            </>
+          }
+        />
       </div>
     </header>
   );
@@ -132,7 +151,7 @@ const PRICING_ROWS: ReadonlyArray<{ feature: string; pro: string }> = [
   { feature: "CVs you can store", pro: "Unlimited" },
   { feature: "AI assists", pro: "Unlimited" },
   { feature: "Premium layouts", pro: "All layouts open" },
-  { feature: "Translation", pro: "8 major languages" },
+  { feature: "Translation", pro: `${TRANSLATOR_LANGUAGE_COUNT} languages` }, // RR-495: said "8 major languages"; the translator offers every CV language
   { feature: "Interview prep", pro: "Custom question generator" },
   { feature: "Billing", pro: "3 free CVs (without AI), then $12/mo — cancel anytime" },
 ];

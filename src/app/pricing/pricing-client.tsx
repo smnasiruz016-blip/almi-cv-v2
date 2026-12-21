@@ -215,8 +215,8 @@ export function PricingClient({
 
       <div className="mt-10 text-center">
         <p className="text-xs text-plum-faint">
-          Cancel anytime via Stripe Customer Portal · Secure checkout · 3 free
-          CVs (without AI) before you subscribe
+          Cancel anytime via Stripe Customer Portal · Secure checkout
+          {!isLoggedIn && " · 3 free CVs (without AI) before you subscribe"}
         </p>
       </div>
     </>

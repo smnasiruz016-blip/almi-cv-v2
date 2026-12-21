@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OfferForVisitor, SIGNED_IN_OFFER_NOTE } from "@/components/offer-for-visitor";
 import { Footer } from "@/components/footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -72,13 +73,30 @@ export default async function CvGuideIndex() {
           </section>
 
           <section className="mt-14 text-center">
-            <Link
-              href="/signup"
-              className="inline-block px-8 py-4 rounded-md bg-coral text-white text-lg font-semibold hover:bg-coral-deep transition-colors"
-            >
-              Build 3 CVs free →
-            </Link>
-            <p className="text-xs text-plum-soft mt-3">3 free CVs (without AI), then $12/month for AI and unlimited CVs. Cancel anytime.</p>
+            <OfferForVisitor
+              signedOut={
+                <>
+                  <Link
+                    href="/signup"
+                    className="inline-block px-8 py-4 rounded-md bg-coral text-white text-lg font-semibold hover:bg-coral-deep transition-colors"
+                  >
+                    Build 3 CVs free →
+                  </Link>
+                  <p className="text-xs text-plum-soft mt-3">3 free CVs (without AI), then $12/month for AI and unlimited CVs. Cancel anytime.</p>
+                </>
+              }
+              signedIn={
+                <>
+                  <Link
+                    href="/dashboard"
+                    className="inline-block px-8 py-4 rounded-md bg-coral text-white text-lg font-semibold hover:bg-coral-deep transition-colors"
+                  >
+                    Open dashboard →
+                  </Link>
+                  <p className="text-xs text-plum-soft mt-3">{SIGNED_IN_OFFER_NOTE}</p>
+                </>
+              }
+            />
           </section>
         </div>
       </main>
