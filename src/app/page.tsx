@@ -432,7 +432,7 @@ function PricingSection({
           <p className="mt-3 text-base leading-7 text-plum-soft">
             {offer.kind === "full"
               ? "Every template, PDF and Word downloads with no watermark, full AI and the ATS check, with unlimited CVs."
-              : "The first 3 CVs of an account are free: every template, PDF and Word downloads with no watermark, no card. $12/month adds full AI and the ATS check, with unlimited CVs."} We charge $12, flat, with no download paywall and no tricks —
+              : "The first 3 CVs of an account are free: every template, PDF and Word downloads with no watermark, no card. $12/month adds full AI and the ATS check, with unlimited CVs."}{" "}We charge $12, flat, with no download paywall and no tricks —
             because we&apos;d rather you stayed for being good than for being
             trapped.
           </p>
