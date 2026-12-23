@@ -24,7 +24,7 @@ export function checkoutSessionParams(input: {
     // The card is taken at checkout and the first $12 is charged then.
     payment_method_collection: "always",
     subscription_data: {
-      metadata: { userId: input.userId, plan: input.planLabel, ...(input.pass ? { pass: PASS } : {}) },
+      metadata: { userId: input.userId, plan: input.planLabel, product: "almi-cv", ...(input.pass ? { pass: PASS } : {}) },
     },
     metadata: { userId: input.userId, plan: input.planLabel, product: "almi-cv" }, // product = routing key for almi-billing-router
     ...(input.pass ? { custom_text: { submit: { message: PASS_NOTE } } } : {}),
