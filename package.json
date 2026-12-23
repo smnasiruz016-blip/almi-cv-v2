@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && node scripts/migrate-if-production.mjs && next build",
+    "gate:webhook-product": "tsx scripts/gates/webhook-product.test.mts",
+    "build": "prisma generate && tsx scripts/gates/webhook-product.test.mts && node scripts/migrate-if-production.mjs && next build",
     "start": "next start",
     "smoke:roles": "node scripts/smoke-test-roles.mjs",
     "lint": "eslint",
