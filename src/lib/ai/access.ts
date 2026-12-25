@@ -27,9 +27,9 @@ export type AIAccessResult =
 // and costs the conversion the trial exists to earn.
 export const TRIAL_EXHAUSTED_MESSAGE =
   "You have used your 5 trial AI credits. AI becomes unlimited when your subscription starts.";
-// RR-391: there is no trial to start any more: AI is in the $12/month plan
+// RR-391: there is no trial to start any more: AI is in the $15/month plan
 export const PRO_REQUIRED_MESSAGE =
-  "AI is in the $12/month plan. Get it for AI and unlimited CVs.";
+  "AI is in the $15/month plan. Get it for AI and unlimited CVs.";
 
 /**
  * Pure mirror of the atomic claim's WHERE clause.

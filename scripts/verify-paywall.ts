@@ -64,7 +64,7 @@ eq("free user's billing level is 'none'", getAccessLevel(free, noOwners), "none"
 const aiFree = decideAIAccess({ billingEnabled: true, level: getAccessLevel(free, noOwners) });
 eq("AI refused for a free user", aiFree.ok, false);
 eq("AI refusal is PRO_REQUIRED", aiFree.ok === false ? aiFree.code : "(allowed)", "PRO_REQUIRED");
-eq("AI refusal says the $12/month plan", aiFree.ok === false && aiFree.error === PRO_REQUIRED_MESSAGE && /AI is in the \$12\/month plan/.test(aiFree.error), true);
+eq("AI refusal says the $15/month plan", aiFree.ok === false && aiFree.error === PRO_REQUIRED_MESSAGE && /AI is in the \$15\/month plan/.test(aiFree.error), true);
 eq("AI allowed for a subscriber", decideAIAccess({ billingEnabled: true, level: getAccessLevel(active, noOwners) }).ok, true);
 eq("AI allowed for a comped account", decideAIAccess({ billingEnabled: true, level: getAccessLevel(comped, noOwners) }).ok, true);
 eq("AI refused for a lapsed subscription", decideAIAccess({ billingEnabled: true, level: getAccessLevel(lapsed, noOwners) }).ok, false);
@@ -78,7 +78,7 @@ eq("free account with 3 CVs is REFUSED the 4th", canCreateCv({ fullAccess: false
 eq("free account with 7 CVs (made while paying) is refused", canCreateCv({ fullAccess: false, lifetimeCount: 7 }), false);
 eq("free CVs left after 1", freeCvsLeft({ fullAccess: false, lifetimeCount: 1 }), 2);
 eq("free CVs left never below 0", freeCvsLeft({ fullAccess: false, lifetimeCount: 9 }), 0);
-eq("the 4th CV's words are the owner's", FREE_CVS_USED_MESSAGE, "You have used your 3 free CVs. Get unlimited CVs and AI for $12/month.");
+eq("the 4th CV's words are the owner's", FREE_CVS_USED_MESSAGE, "You have used your 3 free CVs. Get unlimited CVs and AI for $15/month.");
 const ra = src("src/lib/resume-actions.ts");
 eq("the count is every row the account made (all statuses), inside the lock", /pg_advisory_xact_lock[\s\S]{0,200}tx\.resume\.count\(\{ where: \{ userId \} \}\)/.test(ra), true);
 eq("every CV path creates through createCounted (no direct prisma.resume.create)", (ra.match(/prisma\.resume\.create\(/g) ?? []).length === 1 && /if \(!counted\) return prisma\.resume\.create\(/.test(ra) && (ra.match(/createCounted\(/g) ?? []).length >= 4, true);
@@ -125,9 +125,9 @@ eq("PRO_MONTHLY opens templates", userCanAccessTier("PRO_MONTHLY", "free"), true
 const premium = TEMPLATES.filter((t) => getTier(t) === "premium").map((t) => t.slug);
 eq(`no template is tier "premium" (found: ${premium.slice(0, 3).join(",") || "none"})`, premium.length, 0);
 eq("free: level FREE", getProductAccessLevel(free, noOwners), "FREE");
-eq("the offer in one sentence", OFFER_LINE, "3 free CVs (without AI), then $12/month for AI and unlimited CVs.");
+eq("the offer in one sentence", OFFER_LINE, "3 free CVs (without AI), then $15/month for AI and unlimited CVs.");
 const render = (freeLeft: number | null) => renderToStaticMarkup(createElement(WelcomeGuidance, { access: "FREE", freeLeft }));
-eq("copy: a new account sees the offer and 3 left", render(3).includes("3 free CVs left") && render(3).includes("3 free CVs (without AI), then $12/month"), true);
+eq("copy: a new account sees the offer and 3 left", render(3).includes("3 free CVs left") && render(3).includes("3 free CVs (without AI), then $15/month"), true);
 eq("copy: 1 left says so", render(1).includes("1 free CV left"), true);
 eq("copy: used up says the owner's words and keeps their CVs", render(0).includes("You have used your 3 free CVs") && render(0).includes("you can still edit and download them"), true);
 eq("copy: no trial anywhere in the guidance", /trial|free days/i.test(render(0) + render(3)), false);
@@ -139,5 +139,5 @@ for (const c of checks) {
   if (!ok) failed++;
   console.log(`  [${ok ? "PASS" : "FAIL"}] ${c.name.padEnd(70)} got=${String(c.got)} want=${String(c.want)}`);
 }
-console.log(failed === 0 ? `\nALL ${checks.length} PASS — the RR-391 offer: 3 free CVs without AI, then $12/month, no trial` : `\n${failed} FAILED`);
+console.log(failed === 0 ? `\nALL ${checks.length} PASS — the RR-391 offer: 3 free CVs without AI, then $15/month, no trial` : `\n${failed} FAILED`);
 process.exitCode = failed === 0 ? 0 : 1;

@@ -42,7 +42,7 @@ if (process.argv.includes("--red")) {
   if (fails.length) { console.log("\nthe clean files are RED, so a planted fault proves nothing"); process.exit(1); }
   const plant = [
     ["src/app/cv-guide/page.tsx", (s) => s.replace("<OfferForVisitor", "<div data-x").replace(/signedOut=\{/, "data-y={")],
-    ["src/app/page.tsx", (s) => s.replace("{offerHeading(offer)}", "3 free CVs. Then one plan: $12/month.")],
+    ["src/app/page.tsx", (s) => s.replace("{offerHeading(offer)}", "3 free CVs. Then one plan: $15/month.")],
     ["src/app/pricing/page.tsx", (s) => s.replace("{offerLine(offer)} Every template", "3 free CVs (without AI). Every template")],
     ["src/app/pricing/pricing-client.tsx", (s) => s.replace('{!isLoggedIn && " · 3 free CVs (without AI) before you subscribe"}', " · 3 free CVs (without AI) before you subscribe")],
     ["src/lib/billing/offer-for.ts", (s) => s.replace('return "Your plan includes unlimited CVs and AI."', "return OFFER_GENERAL")],

@@ -28,7 +28,7 @@ export const revalidate = 86400;
 // so this string fully replaces it — no double-brand suffix.
 const HOME_TITLE = "AI Resume Builder with an ATS Check | AlmiCV";
 const HOME_DESC =
-  "AI resume builder with an ATS check score. 3 free CVs (without AI), then $12/month for AI and unlimited CVs. No download traps, no watermark. Build your CV now.";
+  "AI resume builder with an ATS check score. 3 free CVs (without AI), then $15/month for AI and unlimited CVs. No download traps, no watermark. Build your CV now.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -45,7 +45,7 @@ const CTA_LABEL = "Build 3 CVs free";
 const TRUST = [
   "An ATS check that shows what to fix",
   "AI that keeps your voice — never robotic filler",
-  "$12/mo flat — no download paywall",
+  "$15/mo flat — no download paywall",
   "Unlimited CVs — one tailored for every job",
 ];
 
@@ -97,11 +97,11 @@ const FAQS = [
   },
   {
     q: "Is AlmiCV free?",
-    a: "Yes, for 3 CVs: every template, PDF and Word downloads with no watermark, the job keyword match, and no card needed. AI writing, scoring and tailoring, and unlimited CVs, are in the $12/month plan. Cancel any time. No download paywall, no weekly-billing trick.",
+    a: "Yes, for 3 CVs: every template, PDF and Word downloads with no watermark, the job keyword match, and no card needed. AI writing, scoring and tailoring, and unlimited CVs, are in the $15/month plan. Cancel any time. No download paywall, no weekly-billing trick.",
   },
   {
     q: "What does AlmiCV cost after the free CVs?",
-    a: "$12/month, flat, for AI and unlimited CVs. Many big builders put the PDF behind a paid trial that renews by itself; here downloads are never charged. Cancel any time, or take one month only: $12 once, and it ends by itself.",
+    a: "$15/month, flat, for AI and unlimited CVs. Many big builders put the PDF behind a paid trial that renews by itself; here downloads are never charged. Cancel any time, or take one month only: $15 once, and it ends by itself.",
   },
   {
     q: "Will the AI make my resume sound generic?",
@@ -229,7 +229,7 @@ function HeroSection({ isLoggedIn, offer }: { isLoggedIn: boolean; offer: OfferS
             </div>
             <p className="mt-5 text-sm text-plum-faint">
               {offer.kind === "signed-out"
-                ? "3 free CVs without AI first, then $12/month for AI and unlimited CVs; cancel anytime."
+                ? "3 free CVs without AI first, then $15/month for AI and unlimited CVs; cancel anytime."
                 : offerLine(offer)}{" "}
               No download traps. No weekly-billing tricks.
             </p>
@@ -432,7 +432,7 @@ function PricingSection({
           <p className="mt-3 text-base leading-7 text-plum-soft">
             {offer.kind === "full"
               ? "Every template, PDF and Word downloads with no watermark, full AI and the ATS check, with unlimited CVs."
-              : "The first 3 CVs of an account are free: every template, PDF and Word downloads with no watermark, no card. $12/month adds full AI and the ATS check, with unlimited CVs."}{" "}We charge $12, flat, with no download paywall and no tricks —
+              : "The first 3 CVs of an account are free: every template, PDF and Word downloads with no watermark, no card. $15/month adds full AI and the ATS check, with unlimited CVs."}{" "}We charge $15, flat, with no download paywall and no tricks —
             because we&apos;d rather you stayed for being good than for being
             trapped.
           </p>

@@ -62,7 +62,7 @@ export async function generateMetadata({
   const role = getRoleBySlug(roleSlug);
   if (!role) return { title: "CV templates · AlmiCV" };
   const title = `${role.name} CV Template — ATS-Ready · AlmiCV`;
-  const description = `Start your ${role.name} CV in under a minute with an ATS-ready template. AI writing and an ATS check on the $12 plan. 3 free CVs (without AI), then $12/mo for AI.`;
+  const description = `Start your ${role.name} CV in under a minute with an ATS-ready template. AI writing and an ATS check on the $15 plan. 3 free CVs (without AI), then $15/mo for AI.`;
   return {
     title,
     description,

@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: "Resume Score Checker · AlmiCV",
   description:
-    "Free: compare your CV with a job description and see the missing key words. An AI score from 0 to 100 is in the $12/month plan. Cancel anytime.",
+    "Free: compare your CV with a job description and see the missing key words. An AI score from 0 to 100 is in the $15/month plan. Cancel anytime.",
   openGraph: {
     title: "Resume Score Checker · AlmiCV",
     description:
@@ -38,7 +38,7 @@ export default function ResumeScorePage() {
 
         <header className="mt-16 text-center">
           <span className="inline-flex items-center gap-1.5 rounded-pill bg-coral-soft/50 px-3 py-1 text-xs font-medium text-coral-deep">
-            ✨ Included in the $12/month plan
+            ✨ Included in the $15/month plan
           </span>
           <h2 className="mt-4 text-2xl font-semibold text-plum">
             AI score from 0 to 100

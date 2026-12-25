@@ -53,7 +53,7 @@ export async function GET(req: Request) {
   const key = process.env.STRIPE_SECRET_KEY ?? "";
   const mode = keyMode(key);
   // Validate the price checkout ACTUALLY uses. There is now exactly one:
-  // STRIPE_PRICE_ID_MONTHLY, the $12/month price. The old hardcoded
+  // STRIPE_PRICE_ID_MONTHLY, the $15/month price. The old hardcoded
   // STRIPE_PRICES pair is gone, and the retired yearly price is deliberately
   // not probed — nothing can sell it any more.
   const present: Record<string, string> = {};

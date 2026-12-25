@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AlmiCV — Beautiful CVs, Built Right",
     description:
-      "AI-powered CV builder with premium templates, ATS scoring, and tailoring. 3 free CVs (without AI), then $12/month for AI and unlimited CVs.",
+      "AI-powered CV builder with premium templates, ATS scoring, and tailoring. 3 free CVs (without AI), then $15/month for AI and unlimited CVs.",
     siteName: "AlmiCV",
     type: "website",
   },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AlmiCV — Beautiful CVs, Built Right",
     description:
-      "AI-powered CV builder with premium templates, ATS scoring, and tailoring. 3 free CVs (without AI), then $12/month for AI and unlimited CVs.",
+      "AI-powered CV builder with premium templates, ATS scoring, and tailoring. 3 free CVs (without AI), then $15/month for AI and unlimited CVs.",
   },
 };
 

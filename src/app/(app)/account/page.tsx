@@ -72,7 +72,7 @@ export default async function AccountPage({
       ? "Unlimited"
       : accessLevel === "trialing"
         ? `${dbUser?.aiCallsThisMonth ?? 0} of ${TRIAL_AI_CALL_LIMIT} during your trial — unlimited once your subscription starts`
-        : "Not included — AI is in the $12/month plan";
+        : "Not included — AI is in the $15/month plan";
 
   // The owner has no subscription and never will, so every plan name is a
   // fabrication for them — including "Pro", which would also be the exact lie
