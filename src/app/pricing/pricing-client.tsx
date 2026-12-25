@@ -151,7 +151,7 @@ export function PricingClient({
             </div>
             <p className="mt-1 text-xs text-plum-soft">AI + unlimited CVs · cancel anytime</p>
             <p className="mt-4 font-display text-4xl font-bold text-plum">
-              $12
+              $15
               <span className="ml-1 text-sm font-normal text-plum-soft">
                 /month
               </span>
@@ -192,7 +192,7 @@ export function PricingClient({
                   disabled={loadingPlan !== null}
                   onClick={() => void handleCheckout("monthly")}
                 >
-                  Subscribe — $12/month
+                  Subscribe — $15/month
                 </CtaButton>
                 {/* RR-478: the same month and price, without the renewal */}
                 <CtaButton
@@ -201,7 +201,7 @@ export function PricingClient({
                   disabled={loadingPlan !== null}
                   onClick={() => void handleCheckout("month-pass")}
                 >
-                  One month only — $12 once
+                  One month only — $15 once
                 </CtaButton>
                 <p className="text-center text-xs text-plum-soft">
                   The one-month pass ends by itself. It does not renew.

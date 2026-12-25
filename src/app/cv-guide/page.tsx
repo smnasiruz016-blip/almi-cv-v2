@@ -82,7 +82,7 @@ export default async function CvGuideIndex() {
                   >
                     Build 3 CVs free →
                   </Link>
-                  <p className="text-xs text-plum-soft mt-3">3 free CVs (without AI), then $12/month for AI and unlimited CVs. Cancel anytime.</p>
+                  <p className="text-xs text-plum-soft mt-3">3 free CVs (without AI), then $15/month for AI and unlimited CVs. Cancel anytime.</p>
                 </>
               }
               signedIn={

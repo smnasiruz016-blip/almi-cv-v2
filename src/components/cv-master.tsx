@@ -50,7 +50,7 @@ export function CvMasterHook({
               >
                 Open Dashboard — Build 3 CVs free →
               </Link>
-              <p className="text-xs text-plum-soft mt-2">3 free CVs (without AI), then $12/month for AI and unlimited CVs.</p>
+              <p className="text-xs text-plum-soft mt-2">3 free CVs (without AI), then $15/month for AI and unlimited CVs.</p>
             </>
           }
           signedIn={
@@ -82,7 +82,7 @@ export function CvMasterPriceTrap() {
         AlmiCV tells you the price before you start.
       </p>
       <p className="mt-3 text-base text-plum leading-relaxed max-w-3xl font-medium">
-        AlmiCV gives you 3 CVs free (without AI), then charges $12 flat per month for AI and unlimited CVs. No download walls. No tricks. We want you to
+        AlmiCV gives you 3 CVs free (without AI), then charges $15 flat per month for AI and unlimited CVs. No download walls. No tricks. We want you to
         stay because we&apos;re good — not because you&apos;re trapped.
       </p>
     </section>
@@ -153,21 +153,21 @@ const PRICING_ROWS: ReadonlyArray<{ feature: string; pro: string }> = [
   { feature: "Premium layouts", pro: "All layouts open" },
   { feature: "Translation", pro: `${TRANSLATOR_LANGUAGE_COUNT} languages` }, // RR-495: said "8 major languages"; the translator offers every CV language
   { feature: "Interview prep", pro: "Custom question generator" },
-  { feature: "Billing", pro: "3 free CVs (without AI), then $12/mo — cancel anytime" },
+  { feature: "Billing", pro: "3 free CVs (without AI), then $15/mo — cancel anytime" },
 ];
 
 export function CvMasterPricing() {
   return (
     <section className="mb-12" aria-labelledby="pricing-title">
       <h2 id="pricing-title" className="text-xl sm:text-2xl font-semibold tracking-tight text-plum mb-5">
-        Simple pricing — one plan, $12/mo
+        Simple pricing — one plan, $15/mo
       </h2>
       <div className="overflow-x-auto rounded-xl border border-peach bg-white">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-peach text-left">
               <th className="px-4 py-3 font-semibold text-plum">Feature</th>
-              <th className="px-4 py-3 font-semibold text-plum">Pro ($12/mo)</th>
+              <th className="px-4 py-3 font-semibold text-plum">Pro ($15/mo)</th>
             </tr>
           </thead>
           <tbody>
@@ -194,7 +194,7 @@ const MASTER_FAQ: ReadonlyArray<FaqItem> = [
   },
   {
     q: "Is there a free plan?",
-    a: "Yes: 3 CVs free, with every template and a PDF download with no watermark, no card needed. AI and unlimited CVs are a flat $12/month — no hidden download walls, no weekly renewals. Cancel any time.",
+    a: "Yes: 3 CVs free, with every template and a PDF download with no watermark, no card needed. AI and unlimited CVs are a flat $15/month — no hidden download walls, no weekly renewals. Cancel any time.",
   },
   {
     q: "Will the AI make my CV sound robotic?",

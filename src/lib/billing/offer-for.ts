@@ -8,22 +8,22 @@ import { FREE_CV_LIMIT, freeCvsLeft, hasFullAccess } from "@/lib/billing/plans";
 export type OfferState = { kind: "signed-out" } | { kind: "full" } | { kind: "free"; left: number };
 
 /** The general offer, for a visitor who is not signed in. */
-export const OFFER_GENERAL = `${FREE_CV_LIMIT} free CVs (without AI), then $12/month for AI and unlimited CVs.`;
+export const OFFER_GENERAL = `${FREE_CV_LIMIT} free CVs (without AI), then $15/month for AI and unlimited CVs.`;
 
 /** One short line for this visitor. */
 export function offerLine(s: OfferState): string {
   if (s.kind === "signed-out") return OFFER_GENERAL;
   if (s.kind === "full") return "Your plan includes unlimited CVs and AI.";
-  if (s.left > 0) return `You have ${s.left} free CV${s.left === 1 ? "" : "s"} left (without AI); $12/month adds AI and unlimited CVs.`;
-  return `Your ${FREE_CV_LIMIT} free CVs are used. $12/month adds AI and unlimited CVs.`;
+  if (s.left > 0) return `You have ${s.left} free CV${s.left === 1 ? "" : "s"} left (without AI); $15/month adds AI and unlimited CVs.`;
+  return `Your ${FREE_CV_LIMIT} free CVs are used. $15/month adds AI and unlimited CVs.`;
 }
 
 /** A heading for the pricing block. */
 export function offerHeading(s: OfferState): string {
   if (s.kind === "full") return "You have the full plan.";
-  if (s.kind === "free" && s.left === 0) return "Your free CVs are used. One plan: $12/month.";
-  if (s.kind === "free") return `${s.left} free CV${s.left === 1 ? "" : "s"} left. Then one plan: $12/month.`;
-  return `${FREE_CV_LIMIT} free CVs. Then one plan: $12/month.`;
+  if (s.kind === "free" && s.left === 0) return "Your free CVs are used. One plan: $15/month.";
+  if (s.kind === "free") return `${s.left} free CV${s.left === 1 ? "" : "s"} left. Then one plan: $15/month.`;
+  return `${FREE_CV_LIMIT} free CVs. Then one plan: $15/month.`;
 }
 
 /** The visitor's state, read on the server (the same count the account page and the CV limit use). */

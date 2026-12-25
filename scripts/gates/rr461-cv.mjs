@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // RR-461 AlmiCV gate (runs in prebuild). Fails the build when:
-//   C1 the offer is not the one line in code: OFFER_LINE, 3 free CVs, no AI on free, $12/month
+//   C1 the offer is not the one line in code: OFFER_LINE, 3 free CVs, no AI on free, $15/month
 //   C2 a false or unsourced claim is back on a page: "real ATS score", "scores … the way applicant-tracking software does",
 //      "recruiter-tested", competitor prices (resume.io / Zety), "a robot … is deleting your CV", "any language",
 //      "Priority support", "All premium templates" as a paid perk (every template is free)
@@ -33,7 +33,7 @@ function walk(dir, out = []) {
 // C1
 const plans = read("src/lib/billing/plans.ts");
 ok(plans.includes("export const OFFER_LINE = `3 free CVs (without AI), then ${MONTHLY_PRICE_DISPLAY}/month for AI and unlimited CVs.`;"), "C1 OFFER_LINE is the owner's line, built from the one price");
-ok(/FREE_CV_LIMIT\s*=\s*3\b/.test(plans) && /aiCallsPerMonth:\s*0\b/.test(plans) && /MONTHLY_PRICE_DISPLAY\s*=\s*"\$12"/.test(plans), "C1 free = 3 CVs and 0 AI calls; price $12");
+ok(/FREE_CV_LIMIT\s*=\s*3\b/.test(plans) && /aiCallsPerMonth:\s*0\b/.test(plans) && /MONTHLY_PRICE_DISPLAY\s*=\s*"\$15"/.test(plans), "C1 free = 3 CVs and 0 AI calls; price $15");
 
 // C2
 const BANNED = [

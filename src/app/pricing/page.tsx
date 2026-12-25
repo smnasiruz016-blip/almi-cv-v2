@@ -10,7 +10,7 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: "Pricing · AlmiCV",
   description:
-    "3 free CVs (without AI), then $12/month for AI and unlimited CVs. Every template, PDF download with no watermark. Cancel anytime.",
+    "3 free CVs (without AI), then $15/month for AI and unlimited CVs. Every template, PDF download with no watermark. Cancel anytime.",
   alternates: { canonical: "https://almicv.almiworld.com/pricing" },
 };
 
@@ -48,11 +48,11 @@ export default async function PricingPage({
         {softUpgrade && (
           <section className="mx-auto mb-10 max-w-2xl rounded-2xl border-2 border-gray-900/15 bg-white p-6 text-left shadow-sm">
             <h2 className="text-2xl font-bold text-gray-900">
-              {params.from === "ai" ? "AI is in the $12/month plan" : "You have used your 3 free CVs"}
+              {params.from === "ai" ? "AI is in the $15/month plan" : "You have used your 3 free CVs"}
             </h2>
             <p className="mt-2 text-sm text-gray-700">
               {params.from !== "ai"
-                ? "Get unlimited CVs and AI for $12/month. Your 3 CVs stay yours: you can still edit and download them."
+                ? "Get unlimited CVs and AI for $15/month. Your 3 CVs stay yours: you can still edit and download them."
                 : "You have built your CV. The AI can now rewrite your wording, score it against a job description, and tell you what a recruiter will notice first."}
             </p>
             <ul className="mt-4 space-y-1.5 text-sm text-gray-700">
@@ -61,7 +61,7 @@ export default async function PricingPage({
               <li>✓ Everything you already have — every template, PDF downloads with no watermark</li>
             </ul>
             <p className="mt-4 text-sm text-gray-900">
-              <span className="font-bold">$12/month.</span> Cancel any time.
+              <span className="font-bold">$15/month.</span> Cancel any time.
             </p>
           </section>
         )}

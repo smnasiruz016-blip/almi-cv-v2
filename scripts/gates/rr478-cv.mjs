@@ -42,7 +42,7 @@ const names = [...Object.keys(table.confirmed), ...table.unconfirmed], esc = (s)
 for (const [f, t] of text) for (const n of names) for (const m of t.matchAll(new RegExp(`(?<![\\w.])${esc(n)}(?!\\w)`, "gi"))) {
   const near = t.slice(Math.max(0, m.index - 60), m.index + 200), prices = near.match(/\$\s?\d+(?:\.\d{2})?/g) ?? []; if (!prices.length) continue;
   const own = table.confirmed[n]; if (!own) { bad.push(`${n} has no confirmed price: ${prices[0]} (${f})`); continue; }
-  const wrong = prices.filter((p) => !own.includes(p.replace(/\s/g, "")) && p !== "$12"); if (wrong.length) bad.push(`${n} ${wrong[0]} (${f})`);
+  const wrong = prices.filter((p) => !own.includes(p.replace(/\s/g, "")) && p !== "$15"); if (wrong.length) bad.push(`${n} ${wrong[0]} (${f})`);
   if (!new RegExp(`checked ${table.checked}`, "i").test(t.slice(m.index, m.index + 400).split(/[.!?]["\u0027`)]?\s/)[0])) bad.push(`${n}: price without "checked ${table.checked}" (${f})`);
 }
 ok(!bad.length, "W2 every competitor price is confirmed and dated", bad.slice(0, 4).join("; "));

@@ -195,7 +195,7 @@ export function ScoreClient() {
           <p className="mx-auto mt-2 max-w-md text-sm text-plum-soft">
             Build a polished, tailored CV with AlmiCV — premium templates, AI
             writing helper, and an ATS check. 3 free CVs (without AI),
-            then $12/month for AI and unlimited CVs.
+            then $15/month for AI and unlimited CVs.
           </p>
           <Link
             href="/signup"
@@ -279,13 +279,13 @@ export function ScoreClient() {
               <Link href="/signup" className="font-semibold underline">
                 build 3 CVs free
               </Link>{" "}
-              — AI scoring is in the $12/month plan, cancel anytime.
+              — AI scoring is in the $15/month plan, cancel anytime.
             </p>
           )}
           {gate === "upgrade" && (
             <p className="mt-2">
               <Link href="/signup" className="font-semibold underline">
-                AI is in the $12/month plan
+                AI is in the $15/month plan
               </Link>{" "}
               — with unlimited CVs, cancel anytime.
             </p>

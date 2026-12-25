@@ -204,8 +204,8 @@ check(
   TRIAL_EXHAUSTED_MESSAGE,
 );
 check(
-  "no-subscription message says AI is in the $12/month plan, and offers NO trial (RR-391)",
-  /AI is in the \$12\/month plan/.test(PRO_REQUIRED_MESSAGE) && !/trial/i.test(PRO_REQUIRED_MESSAGE),
+  "no-subscription message says AI is in the $15/month plan, and offers NO trial (RR-391)",
+  /AI is in the \$15\/month plan/.test(PRO_REQUIRED_MESSAGE) && !/trial/i.test(PRO_REQUIRED_MESSAGE),
   PRO_REQUIRED_MESSAGE,
 );
 // Widened to string on purpose: as const-literals TypeScript can see these two

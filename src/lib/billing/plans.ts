@@ -1,20 +1,21 @@
 import type { User } from "@prisma/client";
+import { OLD_PRICE_IDS } from "@/lib/billing/price-ids";
 import { isOwner } from "@/lib/owner";
 
-// AlmiCV: ONE price, $12/month (AI + unlimited CVs); 3 free CVs without AI; NO trial for new subscribers
+// AlmiCV: ONE price, $15/month (AI + unlimited CVs); 3 free CVs without AI; NO trial for new subscribers
 // (RR-391, 7 Nov 2026). The old $7/month + $60/year pair is retired.
 //
 // The price ID now comes from env like every other product in the family. It
 // used to be a hardcoded live `price_…` string, which meant a price change
 // required a code change — exactly the trap that lets displayed copy and the
 // real Stripe price drift apart. `scripts/verify-stripe-price.mjs` asserts the
-// configured price really is $12/month recurring; `npm run verify:price`.
+// configured price really is $15/month recurring; `npm run verify:price`.
 export const STRIPE_PRICE_MONTHLY = process.env.STRIPE_PRICE_ID_MONTHLY ?? "";
 
-/** Single source of truth for every "$12" that appears in copy. */
-export const MONTHLY_PRICE_DISPLAY = "$12";
+/** Single source of truth for every "$15" that appears in copy. */
+export const MONTHLY_PRICE_DISPLAY = "$15";
 /** What verify-stripe-price asserts against the live Stripe price object. */
-export const MONTHLY_PRICE_CENTS = 1200;
+export const MONTHLY_PRICE_CENTS = 1500;
 
 export type StripePriceId = string;
 
@@ -35,7 +36,7 @@ export type PlanConfig = {
 // isProActive(), so a trialling user gets the full product from minute one.
 //
 // READ THIS BEFORE CHANGING A NUMBER (RR-391, 7 Nov 2026: the owner's offer "3 free CVs (without AI), then
-// $12/month for AI and unlimited CVs", no trial):
+// $15/month for AI and unlimited CVs", no trial):
 //
 //   aiCallsPerMonth: 0  -- THE PAYWALL, and the load-bearing one. AI is never free. Free access is only safe
 //                          because it costs nothing to serve. Restoring a non-zero value here puts a metered
@@ -64,7 +65,7 @@ export const PLAN_DISPLAY_NAME: Record<PlanKey, string> = {
   FREE: "No active plan",
   PRO_MONTHLY: "Pro",
   // Legacy label — only ever shown to subscribers who bought the retired
-  // yearly plan before the move to a single $12/month price.
+  // yearly plan before the move to a single $15/month price.
   PRO_YEARLY: "Pro Yearly (legacy)",
 };
 
@@ -125,7 +126,7 @@ export const TRIAL_AI_CALL_LIMIT = 5;
 // REPLACES the no-card window of 2026-08-19 and the card-upfront trial (no trial is sold any more).
 //
 //   FREE   = 3 CVs per account, FOR LIFE (not per month), every template, PDF download with no watermark. NO AI.
-//   PAID   = $12/month: every AI feature and unlimited CVs.
+//   PAID   = $15/month: every AI feature and unlimited CVs.
 //   TRIAL  = none for anyone who subscribes from now on (stripe.ts sends no trial_period_days). A trial that is
 //            running today runs to its end ("trialing" still counts as Pro, and its 5 AI credits still apply).
 //
@@ -288,10 +289,10 @@ export function getUserPlan(user: Pick<
 export function priceIdToPlanLabel(
   priceId: string,
 ): "pro_monthly" | null {
-  // Only the $12/month price is purchasable. The retired yearly price is
+  // Only the $15/month price is purchasable. The retired yearly price is
   // deliberately NOT accepted here, so a stale client that still posts the old
   // price ID gets rejected at checkout instead of quietly selling $60/year.
-  if (priceId && priceId === STRIPE_PRICE_MONTHLY) return "pro_monthly";
+  if (priceId && (priceId === STRIPE_PRICE_MONTHLY || OLD_PRICE_IDS.includes(priceId))) return "pro_monthly"; // an old price is still a known plan
   return null;
 }
 
@@ -319,3 +320,8 @@ export function isBillingEnabled(): boolean {
     Boolean(STRIPE_PRICE_MONTHLY)
   );
 }
+/** May a NEW checkout use this price? Never an old one, even if the environment still names it. */
+export function isSellablePrice(priceId: string): boolean {
+  return !OLD_PRICE_IDS.includes(priceId) && priceIdToPlanLabel(priceId) !== null;
+}
+

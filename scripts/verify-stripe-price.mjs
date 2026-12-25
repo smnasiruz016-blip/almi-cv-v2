@@ -4,7 +4,7 @@
  * AlmiCV actually displays.
  *
  * The pricing page, the OG image, the metadata descriptions and ~20 pSEO
- * strings all say "$12/month". None of them can see Stripe. If the configured
+ * strings all say "$15/month". None of them can see Stripe. If the configured
  * price object is still the retired $7/month one -- or a $60/year one, or an
  * archived one -- every one of those strings becomes a false price with
  * nothing in the codebase to catch it. This script is that catch.
@@ -29,7 +29,7 @@
 import { pathToFileURL } from "node:url";
 
 export const EXPECTED = {
-  cents: 1200,
+  cents: 1500,
   currency: "usd",
   interval: "month",
   intervalCount: 1,
@@ -40,7 +40,7 @@ export function checkPrice(price) {
   const problems = [];
   if (price.unit_amount !== EXPECTED.cents) {
     problems.push(
-      `amount is ${price.unit_amount} cents, expected ${EXPECTED.cents} ($12.00)`,
+      `amount is ${price.unit_amount} cents, expected ${EXPECTED.cents} ($15.00)`,
     );
   }
   if (price.currency !== EXPECTED.currency) {
@@ -125,7 +125,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (status === "fail") {
     console.error(`\n[verify:price] FAILED -- ${message}`);
     console.error(
-      "[verify:price] AlmiCV's copy says $12/month. Fix the Stripe price (or " +
+      "[verify:price] AlmiCV's copy says $15/month. Fix the Stripe price (or " +
         "STRIPE_PRICE_ID_MONTHLY) before deploying, or the site shows a price " +
         "it does not charge.\n",
     );

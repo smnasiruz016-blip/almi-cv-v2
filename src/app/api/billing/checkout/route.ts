@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import {
   isBillingEnabled,
-  priceIdToPlanLabel,
+  isSellablePrice,
   STRIPE_PRICE_MONTHLY,
 } from "@/lib/billing/plans";
 import { createCheckoutSession } from "@/lib/billing/stripe";
@@ -41,7 +41,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   // live in a server-only env var: the client has no price ID to leak, to go
   // stale, or to swap for the retired $60/year one.
   const priceId = body.plan === "monthly" || body.plan === "month-pass" ? STRIPE_PRICE_MONTHLY : ""; // RR-478: the pass is the same price, ended after a month
-  if (!priceIdToPlanLabel(priceId)) {
+  if (!isSellablePrice(priceId)) {
     return NextResponse.json(
       { error: "Invalid plan selection" },
       { status: 400 },
